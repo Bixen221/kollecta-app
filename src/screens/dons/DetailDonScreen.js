@@ -196,13 +196,20 @@ export default function DetailDonScreen({ route, navigation }) {
             </View>
           )}
 
-          {/* DISPONIBILITE */}
+          {/* QUANTITE */}
           <View style={{ marginBottom: 20 }}>
-            <Text style={{ fontSize: 12, fontWeight: '700', color: theme.txt2, textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 8 }}>Disponibilité</Text>
-            <View style={{ height: 6, backgroundColor: theme.bd, borderRadius: 10, overflow: 'hidden', marginBottom: 4 }}>
-              <View style={{ width: pourcent+'%', height: '100%', backgroundColor: theme.gr, borderRadius: 10 }} />
+            <Text style={{ fontSize: 12, fontWeight: '700', color: theme.txt2, textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 8 }}>Quantité</Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              <Text style={{ fontSize: 14, fontWeight: '600', color: theme.txt }}>{don?.quantite_total}</Text>
+              <View style={{
+                paddingHorizontal: 10, paddingVertical: 4, borderRadius: 20,
+                backgroundColor: don?.quantite_dispo > 0 ? theme.grl : theme.card2,
+              }}>
+                <Text style={{ fontSize: 11, fontWeight: '700', color: don?.quantite_dispo > 0 ? theme.gr : theme.txt3 }}>
+                  {don?.quantite_dispo > 0 ? 'Disponible' : 'Attribué'}
+                </Text>
+              </View>
             </View>
-            <Text style={{ fontSize: 12, color: theme.txt2 }}>{don?.quantite_dispo}/{don?.quantite_total} disponibles</Text>
           </View>
 
           {/* CONTACTER */}
