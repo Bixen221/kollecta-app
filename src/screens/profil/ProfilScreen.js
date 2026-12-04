@@ -4,6 +4,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useNotifications } from '../../context/NotificationsContext';
 import { useMessages } from '../../context/MessagesContext';
 import { useTheme } from '../../context/ThemeContext';
+import Logo from '../../components/Logo';
 
 export default function ProfilScreen({ navigation }) {
   const { user, deconnexion } = useAuth();
@@ -43,7 +44,7 @@ export default function ProfilScreen({ navigation }) {
     <ScrollView style={{ flex: 1, backgroundColor: theme.bg }}>
       {/* HEADER */}
       <View style={{ backgroundColor: theme.hdr, padding: 24, paddingTop: 50, alignItems: 'center', borderBottomWidth: 1, borderBottomColor: theme.bd }}>
-        <Text style={{ fontSize: 18, fontWeight: '800', color: theme.or, letterSpacing: 2, marginBottom: 16 }}>DIEULO</Text>
+        <Logo height={26} style={{ marginBottom: 16 }} />
         <View style={{ width: 68, height: 68, borderRadius: 34, backgroundColor: theme.card2, borderWidth: 2, borderColor: theme.or, justifyContent: 'center', alignItems: 'center', marginBottom: 10, overflow: 'hidden' }}>
           {user?.avatar_url
             ? <Image source={{ uri: user.avatar_url }} style={{ width: '100%', height: '100%' }} resizeMode="cover" />

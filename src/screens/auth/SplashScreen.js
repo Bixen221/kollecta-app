@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, FlatList, Dimensions, useWindowDimensions, Image } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
+import Logo from '../../components/Logo';
 
 const SLIDES = [
   {
@@ -66,7 +67,7 @@ export default function SplashScreen({ navigation }) {
         scrollEventThrottle={16}
         renderItem={({ item }) => (
           <View style={{ width, flex: 1, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 36 }}>
-            <Text style={{ fontSize: 22, fontWeight: '800', color: theme.or, letterSpacing: 3, marginBottom: 40 }}>DIEULO</Text>
+            <Logo height={36} style={{ marginBottom: 40 }} />
             {item.image ? (
               <View style={[styles.imageWrap, { backgroundColor: theme.orl }]}>
                 <Image source={item.image} style={styles.image} resizeMode="contain" />

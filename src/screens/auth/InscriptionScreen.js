@@ -5,6 +5,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import SelecteurPays from '../../components/SelecteurPays';
 import { PAYS, paysParDefaut } from '../../data/pays';
+import Logo from '../../components/Logo';
 
 export default function InscriptionScreen({ navigation }) {
   const { inscription } = useAuth();
@@ -80,7 +81,7 @@ export default function InscriptionScreen({ navigation }) {
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: theme.bg }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView contentContainerStyle={styles.container}>
-        <Text style={styles.logo}>DIEULO</Text>
+        <Logo height={40} style={{ alignSelf: 'center', marginBottom: 20 }} />
         <Text style={styles.titre}>Créer un compte</Text>
         <Text style={styles.sous}>Rejoignez la communauté Dieulo</Text>
 

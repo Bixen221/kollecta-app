@@ -6,6 +6,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { useReservations } from '../../context/ReservationsContext';
 import { useNotifications } from '../../context/NotificationsContext';
 import { useMessages } from '../../context/MessagesContext';
+import Logo from '../../components/Logo';
 
 export default function AccueilScreen({ navigation }) {
   const { user }                          = useAuth();
@@ -57,7 +58,7 @@ export default function AccueilScreen({ navigation }) {
         <View style={s.hdrRow}>
           <View>
             <Text style={[s.hdrSous, { color: theme.txt2 }]}>📍 Dakar, Sénégal</Text>
-            <Text style={[s.logo, { color: theme.or }]}>DIEULO</Text>
+            <Logo height={30} />
           </View>
           <View style={{ flexDirection: 'row', gap: 8 }}>
             <TouchableOpacity style={[s.notifBtn, { backgroundColor: theme.orl }]}

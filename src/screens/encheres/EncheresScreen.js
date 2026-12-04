@@ -3,6 +3,7 @@ import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator, RefreshCon
 import api from '../../services/api';
 import { useTheme } from '../../context/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
+import Logo from '../../components/Logo';
 
 const { width } = Dimensions.get('window');
 const GRID_CARD_WIDTH = (width - 16 * 2 - 10) / 2;
@@ -119,7 +120,7 @@ export default function EncheresScreen({ navigation }) {
       {/* HEADER */}
       <View style={{ backgroundColor: theme.hdr, padding: 20, paddingTop: 50 }}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-          <Text style={{ fontSize: 20, fontWeight: '800', color: theme.or, letterSpacing: 2 }}>DIEULO</Text>
+          <Logo height={28} />
           <View style={{ flexDirection: 'row', backgroundColor: theme.card2, borderRadius: 10, borderWidth: 1, borderColor: theme.bd }}>
             <TouchableOpacity
               style={{ padding: 8, borderRadius: 9, backgroundColor: vue === 'liste' ? theme.or : 'transparent' }}

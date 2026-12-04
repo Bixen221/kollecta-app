@@ -6,6 +6,7 @@ import { useTheme } from '../../context/ThemeContext';
 import SelecteurPays from '../../components/SelecteurPays';
 import { PAYS, paysParDefaut } from '../../data/pays';
 import GoogleAuthButton from './GoogleAuthButton';
+import Logo from '../../components/Logo';
 
 export default function ConnexionScreen({ navigation }) {
   const { connexion } = useAuth();
@@ -47,7 +48,7 @@ export default function ConnexionScreen({ navigation }) {
 
   return (
     <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <Text style={styles.logo}>DIEULO</Text>
+      <Logo height={44} style={{ alignSelf: 'center', marginBottom: 24 }} />
       <Text style={styles.titre}>Bon retour !</Text>
       <Text style={styles.sous}>Connectez-vous pour continuer</Text>
 
