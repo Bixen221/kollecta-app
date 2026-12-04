@@ -57,7 +57,7 @@ export default function AccueilScreen({ navigation }) {
         <View style={s.hdrRow}>
           <View>
             <Text style={[s.hdrSous, { color: theme.txt2 }]}>📍 Dakar, Sénégal</Text>
-            <Text style={[s.logo, { color: theme.or }]}>KOLLECTA</Text>
+            <Text style={[s.logo, { color: theme.or }]}>DIEULO</Text>
           </View>
           <View style={{ flexDirection: 'row', gap: 8 }}>
             <TouchableOpacity style={[s.notifBtn, { backgroundColor: theme.orl }]}

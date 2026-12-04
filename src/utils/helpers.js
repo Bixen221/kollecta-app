@@ -1,7 +1,7 @@
 export const genererLienWhatsApp = (numeroWhatsapp, nomDon) => {
   const numero  = numeroWhatsapp?.replace(/\D/g, '');
   const message = encodeURIComponent(
-    `Bonjour ! Je vous contacte via Kollecta concernant votre annonce : "${nomDon}".`
+    `Bonjour ! Je vous contacte via Dieulo concernant votre annonce : "${nomDon}".`
   );
   return `https://wa.me/${numero}?text=${message}`;
 };

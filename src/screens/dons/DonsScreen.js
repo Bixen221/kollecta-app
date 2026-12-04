@@ -162,7 +162,7 @@ export default function DonsScreen({ navigation }) {
       {/* HEADER */}
       <View style={{ backgroundColor: theme.hdr, padding: 20, paddingTop: 50 }}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-          <Text style={{ fontSize: 20, fontWeight: '800', color: theme.or, letterSpacing: 2 }}>KOLLECTA</Text>
+          <Text style={{ fontSize: 20, fontWeight: '800', color: theme.or, letterSpacing: 2 }}>DIEULO</Text>
           <View style={{ flexDirection: 'row', backgroundColor: theme.card2, borderRadius: 10, borderWidth: 1, borderColor: theme.bd }}>
             <TouchableOpacity
               style={{ padding: 8, borderRadius: 9, backgroundColor: vue === 'liste' ? theme.or : 'transparent' }}

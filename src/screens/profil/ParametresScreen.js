@@ -82,7 +82,7 @@ export default function ParametresScreen({ navigation }) {
         <Section titre="À propos">
           <LinkItem ico="📋" titre="Conditions d'utilisation" onPress={() => {}} />
           <LinkItem ico="🔐" titre="Politique de confidentialité" onPress={() => {}} />
-          <LinkItem ico="ℹ️" titre="Version de l'app" sous="Kollecta v1.0.0" onPress={() => {}} />
+          <LinkItem ico="ℹ️" titre="Version de l'app" sous="Dieulo v1.0.0" onPress={() => {}} />
         </Section>
 
         <Section titre="Compte">

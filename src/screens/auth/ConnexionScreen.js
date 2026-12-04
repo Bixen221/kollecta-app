@@ -47,7 +47,7 @@ export default function ConnexionScreen({ navigation }) {
 
   return (
     <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <Text style={styles.logo}>KOLLECTA</Text>
+      <Text style={styles.logo}>DIEULO</Text>
       <Text style={styles.titre}>Bon retour !</Text>
       <Text style={styles.sous}>Connectez-vous pour continuer</Text>
 

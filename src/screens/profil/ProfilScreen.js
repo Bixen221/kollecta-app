@@ -43,7 +43,7 @@ export default function ProfilScreen({ navigation }) {
     <ScrollView style={{ flex: 1, backgroundColor: theme.bg }}>
       {/* HEADER */}
       <View style={{ backgroundColor: theme.hdr, padding: 24, paddingTop: 50, alignItems: 'center', borderBottomWidth: 1, borderBottomColor: theme.bd }}>
-        <Text style={{ fontSize: 18, fontWeight: '800', color: theme.or, letterSpacing: 2, marginBottom: 16 }}>KOLLECTA</Text>
+        <Text style={{ fontSize: 18, fontWeight: '800', color: theme.or, letterSpacing: 2, marginBottom: 16 }}>DIEULO</Text>
         <View style={{ width: 68, height: 68, borderRadius: 34, backgroundColor: theme.card2, borderWidth: 2, borderColor: theme.or, justifyContent: 'center', alignItems: 'center', marginBottom: 10, overflow: 'hidden' }}>
           {user?.avatar_url
             ? <Image source={{ uri: user.avatar_url }} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
@@ -54,7 +54,7 @@ export default function ProfilScreen({ navigation }) {
         <Text style={{ fontSize: 12, color: theme.txt2, marginTop: 3 }}>📍 {user?.quartier || 'Dakar'}</Text>
         <View style={{ backgroundColor: theme.orl, paddingHorizontal: 12, paddingVertical: 4, borderRadius: 20, marginTop: 8, borderWidth: 1, borderColor: theme.bd }}>
           <Text style={{ fontSize: 10, fontWeight: '600', color: theme.or }}>
-            {user?.verifie ? '✅ Compte vérifié' : '⏳ Non vérifié'} · Membre Kollecta
+            {user?.verifie ? '✅ Compte vérifié' : '⏳ Non vérifié'} · Membre Dieulo
           </Text>
         </View>
       </View>

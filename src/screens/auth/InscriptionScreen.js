@@ -80,9 +80,9 @@ export default function InscriptionScreen({ navigation }) {
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: theme.bg }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView contentContainerStyle={styles.container}>
-        <Text style={styles.logo}>KOLLECTA</Text>
+        <Text style={styles.logo}>DIEULO</Text>
         <Text style={styles.titre}>Créer un compte</Text>
-        <Text style={styles.sous}>Rejoignez la communauté Kollecta</Text>
+        <Text style={styles.sous}>Rejoignez la communauté Dieulo</Text>
 
         {/* INDICATEUR D'ÉTAPE */}
         <View style={styles.etapesRow}>

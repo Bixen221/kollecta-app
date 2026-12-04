@@ -129,7 +129,7 @@ export default function PublierEnchereScreen({ navigation }) {
       reinitialiser();
       Alert.alert(
         '✅ Enchère lancée !',
-        'Votre enchère est maintenant en direct sur Kollecta.\n\nVoulez-vous lancer une autre enchère ?',
+        'Votre enchère est maintenant en direct sur Dieulo.\n\nVoulez-vous lancer une autre enchère ?',
         [
           { text: 'Non, retour', onPress: () => navigation.goBack() },
           { text: 'Oui, nouvelle enchère' },
@@ -150,7 +150,7 @@ export default function PublierEnchereScreen({ navigation }) {
         <View style={styles.header}>
           <TouchableOpacity onPress={() => navigation.goBack()}><Text style={styles.backTxt}>← Retour</Text></TouchableOpacity>
           <Text style={styles.titre}>Lancer une enchère</Text>
-          <Text style={styles.sous}>Vendez au meilleur prix sur Kollecta</Text>
+          <Text style={styles.sous}>Vendez au meilleur prix sur Dieulo</Text>
         </View>
 
         <View style={styles.body}>
@@ -290,7 +290,7 @@ export default function PublierEnchereScreen({ navigation }) {
             <Text style={{ fontSize: 13, color: theme.txt2, fontWeight: '600' }}>🗑️ Réinitialiser</Text>
           </TouchableOpacity>
 
-          <Text style={{ textAlign: 'center', fontSize: 11, color: theme.txt2, marginTop: 8 }}>En publiant, vous acceptez les conditions Kollecta</Text>
+          <Text style={{ textAlign: 'center', fontSize: 11, color: theme.txt2, marginTop: 8 }}>En publiant, vous acceptez les conditions Dieulo</Text>
           <View style={{ height: 40 }} />
         </View>
       </ScrollView>

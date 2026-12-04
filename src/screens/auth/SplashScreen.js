@@ -5,7 +5,7 @@ import { useTheme } from '../../context/ThemeContext';
 const SLIDES = [
   {
     emoji: '🎁',
-    titre: 'Bienvenue sur Kollecta',
+    titre: 'Bienvenue sur Dieulo',
     texte: 'La plateforme sénégalaise de dons et d\'enchères entre particuliers.',
   },
   {
@@ -66,7 +66,7 @@ export default function SplashScreen({ navigation }) {
         scrollEventThrottle={16}
         renderItem={({ item }) => (
           <View style={{ width, flex: 1, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 36 }}>
-            <Text style={{ fontSize: 22, fontWeight: '800', color: theme.or, letterSpacing: 3, marginBottom: 40 }}>KOLLECTA</Text>
+            <Text style={{ fontSize: 22, fontWeight: '800', color: theme.or, letterSpacing: 3, marginBottom: 40 }}>DIEULO</Text>
             {item.image ? (
               <View style={[styles.imageWrap, { backgroundColor: theme.orl }]}>
                 <Image source={item.image} style={styles.image} resizeMode="contain" />

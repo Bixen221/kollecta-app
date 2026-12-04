@@ -137,7 +137,7 @@ export default function PublierDonScreen({ navigation }) {
         <View style={styles.header}>
           <TouchableOpacity onPress={() => navigation.goBack()}><Text style={styles.backTxt}>← Retour</Text></TouchableOpacity>
           <Text style={styles.titre}>Publier un don</Text>
-          <Text style={styles.sous}>Partagez avec la communauté Kollecta</Text>
+          <Text style={styles.sous}>Partagez avec la communauté Dieulo</Text>
         </View>
 
         <View style={styles.body}>
@@ -244,7 +244,7 @@ export default function PublierDonScreen({ navigation }) {
             <Text style={{ fontSize: 13, color: theme.txt2, fontWeight: '600' }}>🗑️ Réinitialiser le formulaire</Text>
           </TouchableOpacity>
 
-          <Text style={{ textAlign: 'center', fontSize: 11, color: theme.txt2, marginTop: 8 }}>En publiant, vous acceptez les conditions Kollecta</Text>
+          <Text style={{ textAlign: 'center', fontSize: 11, color: theme.txt2, marginTop: 8 }}>En publiant, vous acceptez les conditions Dieulo</Text>
           <View style={{ height: 40 }} />
         </View>
       </ScrollView>
