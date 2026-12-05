@@ -159,6 +159,25 @@ export default function DetailEnchereScreen({ route, navigation }) {
         </View>
 
         <View style={{ paddingHorizontal: 16, paddingTop: 16 }}>
+          {/* VENDEUR */}
+          <TouchableOpacity
+            style={[carte, { flexDirection: 'row', alignItems: 'center', gap: 12 }]}
+            onPress={() => navigation.navigate('ProfilPublic', { userId: enchere?.vendeur_id, nom: enchere?.nom, prenom: enchere?.prenom })}
+          >
+            <View style={{ width: 46, height: 46, borderRadius: 23, backgroundColor: theme.or, justifyContent: 'center', alignItems: 'center' }}>
+              <Text style={{ fontSize: 16, fontWeight: '700', color: 'white' }}>{enchere?.prenom?.[0]}{enchere?.nom?.[0]}</Text>
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={petitTitre}>Vendu par</Text>
+              <Text style={{ fontSize: 15, fontWeight: '700', color: theme.txt }} numberOfLines={1}>{enchere?.prenom} {enchere?.nom}</Text>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 2 }}>
+                <Icone nom="etoile" size={12} color={theme.or} />
+                <Text style={{ fontSize: 12, color: theme.txt2 }}>{Number(enchere?.note_moyenne) > 0 ? Number(enchere.note_moyenne).toFixed(1) : 'Pas encore noté'}</Text>
+              </View>
+            </View>
+            <Text style={{ fontSize: 13, fontWeight: '700', color: theme.bord }}>Profil ›</Text>
+          </TouchableOpacity>
+
           {/* TITRE */}
           <Text style={{ fontSize: 22, fontWeight: '800', color: theme.txt }}>{enchere?.titre}</Text>
           <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', marginTop: 6, marginBottom: 16, gap: 10 }}>
@@ -168,6 +187,14 @@ export default function DetailEnchereScreen({ route, navigation }) {
             </View>
             {enchere?.numero ? <Text style={{ fontSize: 12, color: theme.txt3 }}>Réf. {String(enchere.numero).padStart(5, '0')}</Text> : null}
           </View>
+
+          {/* DESCRIPTION */}
+          {enchere?.description ? (
+            <View style={{ marginBottom: 18, marginTop: 4 }}>
+              <Text style={{ fontSize: 16, fontWeight: '800', color: theme.txt, marginBottom: 6 }}>Description</Text>
+              <Text style={{ fontSize: 14, color: theme.txt2, lineHeight: 21 }}>{enchere.description}</Text>
+            </View>
+          ) : null}
 
           {/* CARTE : PRIX, CHRONO, OFFRES */}
           <Animated.View style={[carte, { transform: [{ scale: pulseAnim }] }]}>
@@ -206,33 +233,6 @@ export default function DetailEnchereScreen({ route, navigation }) {
               <Text style={{ fontSize: 13, color: theme.txt2, marginTop: 12, textAlign: 'center' }}>C'est ta vente : tu verras les offres arriver ici.</Text>
             )}
           </Animated.View>
-
-          {/* VENDEUR */}
-          <TouchableOpacity
-            style={[carte, { flexDirection: 'row', alignItems: 'center', gap: 12 }]}
-            onPress={() => navigation.navigate('ProfilPublic', { userId: enchere?.vendeur_id, nom: enchere?.nom, prenom: enchere?.prenom })}
-          >
-            <View style={{ width: 46, height: 46, borderRadius: 23, backgroundColor: theme.or, justifyContent: 'center', alignItems: 'center' }}>
-              <Text style={{ fontSize: 16, fontWeight: '700', color: 'white' }}>{enchere?.prenom?.[0]}{enchere?.nom?.[0]}</Text>
-            </View>
-            <View style={{ flex: 1 }}>
-              <Text style={petitTitre}>Vendu par</Text>
-              <Text style={{ fontSize: 15, fontWeight: '700', color: theme.txt }} numberOfLines={1}>{enchere?.prenom} {enchere?.nom}</Text>
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 2 }}>
-                <Icone nom="etoile" size={12} color={theme.or} />
-                <Text style={{ fontSize: 12, color: theme.txt2 }}>{Number(enchere?.note_moyenne) > 0 ? Number(enchere.note_moyenne).toFixed(1) : 'Pas encore noté'}</Text>
-              </View>
-            </View>
-            <Text style={{ fontSize: 13, fontWeight: '700', color: theme.bord }}>Profil ›</Text>
-          </TouchableOpacity>
-
-          {/* DESCRIPTION */}
-          {enchere?.description ? (
-            <View style={{ marginBottom: 18, marginTop: 4 }}>
-              <Text style={{ fontSize: 16, fontWeight: '800', color: theme.txt, marginBottom: 6 }}>Description</Text>
-              <Text style={{ fontSize: 14, color: theme.txt2, lineHeight: 21 }}>{enchere.description}</Text>
-            </View>
-          ) : null}
 
           {/* HISTORIQUE */}
           <Text style={{ fontSize: 16, fontWeight: '800', color: theme.txt, marginBottom: 10 }}>Historique des offres</Text>
