@@ -16,13 +16,13 @@ const API_URL = 'https://kollecta-backend.onrender.com';
 
 const getTempsRestant = (fin_le) => {
   const diff = new Date(fin_le) - new Date();
-  if (diff <= 0) return { texte: 'Terminee', urgent: false };
+  if (diff <= 0) return { texte: 'Terminée', urgent: false };
   const h = Math.floor(diff / 3600000);
   const m = Math.floor((diff % 3600000) / 60000);
   const s = Math.floor((diff % 60000) / 1000);
-  if (h > 24) return { texte: Math.floor(h/24)+'j '+(h%24)+'h', urgent: false };
-  if (h >= 1) return { texte: h+'h '+m+'m', urgent: false };
-  return { texte: m+'m '+s+'s', urgent: true };
+  if (h >= 24) return { texte: Math.floor(h/24)+' j '+(h%24)+' h', urgent: false };
+  if (h >= 1) return { texte: h+' h '+String(m).padStart(2,'0')+' min', urgent: false };
+  return { texte: m+' min '+String(s).padStart(2,'0')+' s', urgent: true };
 };
 
 export default function DetailEnchereScreen({ route, navigation }) {
@@ -92,7 +92,7 @@ export default function DetailEnchereScreen({ route, navigation }) {
   const handlePlacerOffre = async () => {
     const montantNum = parseInt(montant);
     if (!montantNum || montantNum <= enchere.offre_actuelle) {
-      return Alert.alert('Erreur', "L'offre doit etre superieure a "+enchere.offre_actuelle?.toLocaleString()+" FCFA");
+      return Alert.alert('Offre trop basse', "Ton offre doit dépasser "+Number(enchere.offre_actuelle||0).toLocaleString('fr-FR')+" FCFA.");
     }
     setPlacing(true);
     try {
@@ -126,135 +126,160 @@ export default function DetailEnchereScreen({ route, navigation }) {
       Alert.alert('Erreur', err.message);
     }
   };
-  const photos     = enchere?.photos?.filter(Boolean) || [];
+  const photos   = enchere?.photos?.filter(Boolean) || [];
+  const nbOffres = Number(enchere?.nb_offres || 0);
+  const prix     = Number(enchere?.offre_actuelle || enchere?.prix_depart || 0);
+  const fcfa     = (n) => Number(n || 0).toLocaleString('fr-FR') + ' FCFA';
+  const libellePrix = estTerminee ? (nbOffres ? 'Vendu à' : 'Prix de départ') : (nbOffres ? 'Offre actuelle' : 'Prix de départ');
+  const dateFin  = enchere?.fin_le ? new Date(enchere.fin_le).toLocaleString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) : '';
+  const urgent   = estEnCours && !estTerminee && temps?.urgent;
+  const ajouter  = (pas) => setMontant(String(Math.max(Number(montant) || 0, prix) + pas));
+  const carte    = { backgroundColor: theme.card, borderRadius: 18, padding: 16, borderWidth: 1, borderColor: theme.bd, marginBottom: 14 };
+  const tuile    = { flex: 1, backgroundColor: theme.card2, borderRadius: 12, paddingVertical: 10, paddingHorizontal: 12 };
+  const petitTitre = { fontSize: 12, fontWeight: '600', color: theme.txt2 };
 
   return (
     <View style={{ flex: 1, backgroundColor: theme.bg }}>
-      <ScrollView>
-        {/* IMAGE */}
-        <View style={{ height: 260, position: 'relative' }}>
+      <ScrollView contentContainerStyle={{ paddingBottom: 24 }}>
+        {/* PHOTO */}
+        <View style={{ height: 280, position: 'relative' }}>
           <ImageViewer photos={photos} style={{ width: '100%', height: '100%', backgroundColor: theme.card2 }} defaultEmoji='objet' />
           <TouchableOpacity
-            style={{ position: 'absolute', top: 50, left: 16, backgroundColor: 'rgba(0,0,0,0.4)', paddingHorizontal: 14, paddingVertical: 7, borderRadius: 20 }}
+            accessibilityLabel="Retour"
+            style={{ position: 'absolute', top: 50, left: 16, backgroundColor: 'rgba(0,0,0,0.45)', paddingHorizontal: 14, paddingVertical: 8, borderRadius: 20 }}
             onPress={() => navigation.goBack()}
           >
             <Text style={{ color: 'white', fontSize: 13, fontWeight: '700' }}>← Retour</Text>
           </TouchableOpacity>
-          {estEnCours && (
-            <View style={{ position: 'absolute', top: 50, right: 16, backgroundColor: theme.bord, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 20 }}>
-              <Text style={{ color: 'white', fontSize: 11, fontWeight: '700' }}>EN DIRECT</Text>
-            </View>
-          )}
-          {connected && (
-            <View style={{ position: 'absolute', bottom: 12, right: 16, backgroundColor: 'rgba(45,122,79,0.8)', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 20 }}>
-              <Text style={{ color: 'white', fontSize: 10, fontWeight: '700' }}>Temps réel</Text>
-            </View>
-          )}
+          <View style={{ position: 'absolute', top: 50, right: 16, backgroundColor: estEnCours && !estTerminee ? theme.bord : theme.card, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 20 }}>
+            <Text style={{ color: estEnCours && !estTerminee ? 'white' : theme.txt2, fontSize: 12, fontWeight: '700' }}>
+              {estEnCours && !estTerminee ? 'En direct' : estTerminee ? 'Terminée' : 'À venir'}
+            </Text>
+          </View>
         </View>
 
-        <View style={{ padding: 20 }}>
-          {enchere?.numero && (
-            <Text style={{ fontSize: 11, fontWeight: '700', color: theme.txt3, marginBottom: 4 }}>ID: #{String(enchere.numero).padStart(5, '0')}</Text>
-          )}
-          <Text style={{ fontSize: 22, fontWeight: '800', color: theme.txt, marginBottom: 6 }}>{enchere?.titre}</Text>
-          <Text style={{ fontSize: 13, color: theme.txt2, marginBottom: 16 }}>{enchere?.quartier}, {enchere?.ville}</Text>
-
-          {/* TIMER */}
-          {estEnCours && temps && (
-            <View style={{ backgroundColor: temps.urgent ? 'rgba(204,34,34,0.12)' : theme.card2, borderRadius: 14, padding: 16, marginBottom: 14, alignItems: 'center', borderWidth: 1, borderColor: temps.urgent ? theme.bord : theme.bd }}>
-              <Text style={{ fontSize: 11, color: theme.txt2, fontWeight: '700', textTransform: 'uppercase', marginBottom: 6 }}>Temps restant</Text>
-              <Text style={{ fontSize: 28, fontWeight: '800', color: temps.urgent ? '#FF4444' : theme.or }}>{temps.texte}</Text>
+        <View style={{ paddingHorizontal: 16, paddingTop: 16 }}>
+          {/* TITRE */}
+          <Text style={{ fontSize: 22, fontWeight: '800', color: theme.txt }}>{enchere?.titre}</Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', marginTop: 6, marginBottom: 16, gap: 10 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+              <Icone nom="lieu" size={14} />
+              <Text style={{ fontSize: 13, color: theme.txt2 }}>{enchere?.quartier}, {enchere?.ville}</Text>
             </View>
-          )}
+            {enchere?.numero ? <Text style={{ fontSize: 12, color: theme.txt3 }}>Réf. {String(enchere.numero).padStart(5, '0')}</Text> : null}
+          </View>
 
-          {/* PRIX */}
-          <Animated.View style={{ backgroundColor: theme.card, borderRadius: 16, padding: 18, marginBottom: 18, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderWidth: 1, borderColor: theme.bd, transform: [{ scale: pulseAnim }] }}>
-            <View>
-              <Text style={{ fontSize: 11, color: theme.txt2, fontWeight: '700', textTransform: 'uppercase', marginBottom: 4 }}>Offre actuelle</Text>
-              <Text style={{ fontSize: 28, fontWeight: '800', color: theme.bord }}>{enchere?.offre_actuelle?.toLocaleString()} FCFA</Text>
-              <Text style={{ fontSize: 12, color: theme.txt2, marginTop: 4 }}>{enchere?.nb_offres} offres</Text>
-            </View>
-            {estGagnant && estEnCours && (
-              <View style={{ backgroundColor: theme.orl, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 12, borderWidth: 1, borderColor: theme.or }}>
-                <Text style={{ fontSize: 12, fontWeight: '700', color: theme.or }}>Vous menez !</Text>
+          {/* CARTE : PRIX, CHRONO, OFFRES */}
+          <Animated.View style={[carte, { transform: [{ scale: pulseAnim }] }]}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+              <View style={{ flex: 1 }}>
+                <Text style={petitTitre}>{libellePrix}</Text>
+                <Text style={{ fontSize: 30, fontWeight: '800', color: theme.bord, marginTop: 2 }}>{fcfa(prix)}</Text>
               </View>
+              {estGagnant && nbOffres > 0 && (
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: theme.orl, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 20 }}>
+                  <Icone nom="trophee" size={14} color={theme.or} />
+                  <Text style={{ fontSize: 12, fontWeight: '700', color: theme.or }}>{estTerminee ? 'Gagné' : 'Vous menez'}</Text>
+                </View>
+              )}
+            </View>
+            <View style={{ flexDirection: 'row', gap: 10, marginTop: 14 }}>
+              <View style={[tuile, urgent && { backgroundColor: theme.bordl }]}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+                  <Icone nom="chrono" size={14} />
+                  <Text style={petitTitre}>{estEnCours && !estTerminee ? 'Se termine dans' : 'Fin'}</Text>
+                </View>
+                <Text style={{ fontSize: 17, fontWeight: '800', color: urgent ? theme.bord : theme.txt, marginTop: 2, fontVariant: ['tabular-nums'] }}>
+                  {estEnCours && !estTerminee ? temps?.texte : 'Terminée'}
+                </Text>
+              </View>
+              <View style={tuile}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+                  <Icone nom="offres" size={14} />
+                  <Text style={petitTitre}>Offres</Text>
+                </View>
+                <Text style={{ fontSize: 17, fontWeight: '800', color: theme.txt, marginTop: 2 }}>{nbOffres} {nbOffres > 1 ? 'offres' : 'offre'}</Text>
+              </View>
+            </View>
+            {estEnCours && !estTerminee && dateFin ? <Text style={{ fontSize: 12, color: theme.txt3, marginTop: 8 }}>Fin le {dateFin}</Text> : null}
+            {estVendeur && (
+              <Text style={{ fontSize: 13, color: theme.txt2, marginTop: 12, textAlign: 'center' }}>C'est ta vente : tu verras les offres arriver ici.</Text>
             )}
           </Animated.View>
 
-          {/* DESCRIPTION */}
-          {enchere?.description && (
-            <View style={{ marginBottom: 20 }}>
-              <Text style={{ fontSize: 12, fontWeight: '700', color: theme.txt2, textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 10 }}>Description</Text>
-              <Text style={{ fontSize: 14, color: theme.txt, lineHeight: 22 }}>{enchere?.description}</Text>
-            </View>
-          )}
-
           {/* VENDEUR */}
-          <View style={{ marginBottom: 20 }}>
-            <Text style={{ fontSize: 12, fontWeight: '700', color: theme.txt2, textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 10 }}>Vendeur</Text>
-            <TouchableOpacity
-              style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}
-              onPress={() => navigation.navigate('ProfilPublic', { userId: enchere?.vendeur_id, nom: enchere?.nom, prenom: enchere?.prenom })}
-            >
-              <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: theme.bord, justifyContent: 'center', alignItems: 'center' }}>
-                <Text style={{ fontSize: 16, fontWeight: '700', color: 'white' }}>{enchere?.prenom?.[0]}{enchere?.nom?.[0]}</Text>
+          <TouchableOpacity
+            style={[carte, { flexDirection: 'row', alignItems: 'center', gap: 12 }]}
+            onPress={() => navigation.navigate('ProfilPublic', { userId: enchere?.vendeur_id, nom: enchere?.nom, prenom: enchere?.prenom })}
+          >
+            <View style={{ width: 46, height: 46, borderRadius: 23, backgroundColor: theme.or, justifyContent: 'center', alignItems: 'center' }}>
+              <Text style={{ fontSize: 16, fontWeight: '700', color: 'white' }}>{enchere?.prenom?.[0]}{enchere?.nom?.[0]}</Text>
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={petitTitre}>Vendu par</Text>
+              <Text style={{ fontSize: 15, fontWeight: '700', color: theme.txt }} numberOfLines={1}>{enchere?.prenom} {enchere?.nom}</Text>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 2 }}>
+                <Icone nom="etoile" size={12} color={theme.or} />
+                <Text style={{ fontSize: 12, color: theme.txt2 }}>{Number(enchere?.note_moyenne) > 0 ? Number(enchere.note_moyenne).toFixed(1) : 'Pas encore noté'}</Text>
               </View>
-              <View>
-                <Text style={{ fontSize: 15, fontWeight: '700', color: theme.txt }}>{enchere?.prenom} {enchere?.nom}</Text>
-                <Text style={{ fontSize: 12, color: theme.txt2, marginTop: 2 }}>{enchere?.note_moyenne}</Text>
-              </View>
-              <Text style={{ fontSize: 16, color: theme.txt3, marginLeft: 'auto' }}>›</Text>
-            </TouchableOpacity>
-          </View>
+            </View>
+            <Text style={{ fontSize: 13, fontWeight: '700', color: theme.bord }}>Profil ›</Text>
+          </TouchableOpacity>
+
+          {/* DESCRIPTION */}
+          {enchere?.description ? (
+            <View style={{ marginBottom: 18, marginTop: 4 }}>
+              <Text style={{ fontSize: 16, fontWeight: '800', color: theme.txt, marginBottom: 6 }}>Description</Text>
+              <Text style={{ fontSize: 14, color: theme.txt2, lineHeight: 21 }}>{enchere.description}</Text>
+            </View>
+          ) : null}
 
           {/* HISTORIQUE */}
-          <View style={{ marginBottom: 20 }}>
-            <Text style={{ fontSize: 12, fontWeight: '700', color: theme.txt2, textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 10 }}>Historique des offres</Text>
-            {offres.length === 0
-              ? <Text style={{ fontSize: 13, color: theme.txt2, textAlign: 'center', padding: 16 }}>Aucune offre. Soyez le premier !</Text>
-              : offres.map((o, i) => (
-                <View key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, padding: 10, borderRadius: 10, marginBottom: 6, backgroundColor: i === 0 ? theme.orl : theme.card2, borderWidth: i === 0 ? 1 : 0, borderColor: theme.or }}>
-                  <View style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: theme.card, justifyContent: 'center', alignItems: 'center' }}>
-                    <Text style={{ fontSize: 11, fontWeight: '700', color: theme.or }}>{o.prenom?.[0]}{o.nom?.[0]}</Text>
-                  </View>
-                  <View style={{ flex: 1 }}>
-                    <Text style={{ fontSize: 13, fontWeight: '600', color: theme.txt }}>{o.prenom} {o.nom}</Text>
-                    <Text style={{ fontSize: 11, color: theme.txt2 }}>{new Date(o.cree_le).toLocaleTimeString('fr-SN')}</Text>
-                  </View>
-                  <Text style={{ fontSize: i === 0 ? 16 : 14, fontWeight: '700', color: i === 0 ? theme.or : theme.txt2 }}>
-                    {o.montant?.toLocaleString()} FCFA
-                  </Text>
+          <Text style={{ fontSize: 16, fontWeight: '800', color: theme.txt, marginBottom: 10 }}>Historique des offres</Text>
+          {offres.length === 0
+            ? <Text style={{ fontSize: 13, color: theme.txt2 }}>{estEnCours && !estTerminee ? 'Aucune offre pour l’instant. Fais la première !' : 'Aucune offre.'}</Text>
+            : offres.map((o, i) => (
+              <View key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, padding: 10, borderRadius: 12, marginBottom: 6, backgroundColor: i === 0 ? theme.orl : theme.card }}>
+                <View style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: theme.card2, justifyContent: 'center', alignItems: 'center' }}>
+                  <Text style={{ fontSize: 11, fontWeight: '700', color: theme.or }}>{o.prenom?.[0]}{o.nom?.[0]}</Text>
                 </View>
-              ))
-            }
-          </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={{ fontSize: 13, fontWeight: '600', color: theme.txt }}>{o.prenom} {o.nom?.[0]}.</Text>
+                  <Text style={{ fontSize: 11, color: theme.txt2 }}>{new Date(o.cree_le).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</Text>
+                </View>
+                <Text style={{ fontSize: 14, fontWeight: '700', color: i === 0 ? theme.bord : theme.txt2 }}>{fcfa(o.montant)}</Text>
+              </View>
+            ))
+          }
         </View>
       </ScrollView>
 
-      {/* GAGNANT — CONTACTER LE VENDEUR */}
+      {/* BARRE DU BAS : gagnant */}
       {!estVendeur && estTerminee && estGagnant && (
         <View style={{ padding: 16, paddingBottom: 32, backgroundColor: theme.bg, borderTopWidth: 1, borderTopColor: theme.bd }}>
-          <View style={{ backgroundColor: theme.orl, borderRadius: 12, padding: 14, marginBottom: 12, alignItems: 'center' }}>
-            <Text style={{ fontSize: 14, fontWeight: '700', color: theme.or }}>Félicitations, vous avez remporté cette vente !</Text>
-          </View>
+          <Text style={{ fontSize: 14, fontWeight: '700', color: theme.or, textAlign: 'center', marginBottom: 10 }}>Félicitations, tu as remporté cette vente !</Text>
           <TouchableOpacity
-            style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: theme.bord, borderRadius: 14, padding: 16 }}
+            style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: theme.gr, borderRadius: 14, padding: 16 }}
             onPress={handleContacter}
           >
-            <Icone nom="message" size={16} />
+            <Icone nom="message" size={18} color="white" />
             <Text style={{ fontSize: 16, fontWeight: '800', color: 'white' }}>Contacter le vendeur</Text>
           </TouchableOpacity>
         </View>
       )}
 
-      {/* BOUTON ENCHÉRIR */}
-      {!estVendeur && estEnCours && (
-        <View style={{ padding: 16, paddingBottom: 32, backgroundColor: theme.bg, borderTopWidth: 1, borderTopColor: theme.bd }}>
+      {/* BARRE DU BAS : faire une offre (prix rappelé à gauche) */}
+      {!estVendeur && estEnCours && !estTerminee && (
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, paddingBottom: 32, backgroundColor: theme.card, borderTopWidth: 1, borderTopColor: theme.bd }}>
+          <View style={{ flex: 1 }}>
+            <Text style={{ fontSize: 11, color: theme.txt2, fontWeight: '600' }}>{libellePrix}</Text>
+            <Text style={{ fontSize: 17, fontWeight: '800', color: theme.bord }} numberOfLines={1}>{fcfa(prix)}</Text>
+          </View>
           <TouchableOpacity
-            style={{ backgroundColor: theme.bord, borderRadius: 14, padding: 16, alignItems: 'center' }}
-            onPress={() => { setMontant(String(enchere.offre_actuelle + 1000)); setShowModal(true); }}
+            style={{ flex: 1.3, backgroundColor: theme.bord, borderRadius: 14, paddingVertical: 15, alignItems: 'center' }}
+            onPress={() => { setMontant(String(prix + 1000)); setShowModal(true); }}
           >
-            <Text style={{ fontSize: 16, fontWeight: '800', color: 'white' }}>Placer une offre</Text>
+            <Text style={{ fontSize: 16, fontWeight: '800', color: 'white' }}>Faire une offre</Text>
           </TouchableOpacity>
         </View>
       )}
@@ -263,15 +288,15 @@ export default function DetailEnchereScreen({ route, navigation }) {
       <Modal visible={showModal} transparent animationType="slide">
         <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{ flex: 1, justifyContent: 'flex-end' }}>
           <TouchableOpacity style={{ flex: 1 }} activeOpacity={1} onPress={() => setShowModal(false)} />
-          <View style={{ backgroundColor: theme.card, borderRadius: 24, padding: 20, paddingBottom: 36 }}>
+          <View style={{ backgroundColor: theme.card, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, paddingBottom: 36 }}>
             <View style={{ width: 36, height: 4, backgroundColor: theme.bd, borderRadius: 2, alignSelf: 'center', marginBottom: 16 }} />
-            <Text style={{ fontSize: 18, fontWeight: '800', color: theme.txt, marginBottom: 6 }}>Placer une offre</Text>
-            <Text style={{ fontSize: 13, color: theme.txt2, marginBottom: 16 }}>
-              Offre actuelle : <Text style={{ color: theme.or, fontWeight: '700' }}>{enchere?.offre_actuelle?.toLocaleString()} FCFA</Text>
+            <Text style={{ fontSize: 18, fontWeight: '800', color: theme.txt, marginBottom: 4 }}>Ton offre</Text>
+            <Text style={{ fontSize: 13, color: theme.txt2, marginBottom: 14 }}>
+              {libellePrix} : <Text style={{ color: theme.bord, fontWeight: '700' }}>{fcfa(prix)}</Text> · minimum {fcfa(prix + 1)}
             </Text>
-            <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: theme.bg, borderWidth: 1, borderColor: theme.bd, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 12, marginBottom: 16 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: theme.bg, borderWidth: 1, borderColor: theme.bd, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 12, marginBottom: 10 }}>
               <TextInput
-                style={{ flex: 1, fontSize: 22, fontWeight: '800', color: theme.or }}
+                style={{ flex: 1, fontSize: 22, fontWeight: '800', color: theme.txt }}
                 value={montant}
                 onChangeText={setMontant}
                 keyboardType="number-pad"
@@ -281,8 +306,15 @@ export default function DetailEnchereScreen({ route, navigation }) {
               />
               <Text style={{ fontSize: 14, color: theme.txt2, fontWeight: '600' }}>FCFA</Text>
             </View>
+            <View style={{ flexDirection: 'row', gap: 8, marginBottom: 16 }}>
+              {[1000, 5000, 10000].map((pas) => (
+                <TouchableOpacity key={pas} onPress={() => ajouter(pas)} style={{ backgroundColor: theme.card2, borderRadius: 20, paddingHorizontal: 14, paddingVertical: 8 }}>
+                  <Text style={{ fontSize: 13, fontWeight: '700', color: theme.txt }}>+ {pas.toLocaleString('fr-FR')}</Text>
+                </TouchableOpacity>
+              ))}
+            </View>
             <View style={{ flexDirection: 'row', gap: 10 }}>
-              <TouchableOpacity style={{ flex: 1, backgroundColor: theme.card2, borderRadius: 12, padding: 14, alignItems: 'center', borderWidth: 1, borderColor: theme.bd }} onPress={() => setShowModal(false)}>
+              <TouchableOpacity style={{ flex: 1, backgroundColor: theme.card2, borderRadius: 12, padding: 14, alignItems: 'center' }} onPress={() => setShowModal(false)}>
                 <Text style={{ fontSize: 14, fontWeight: '700', color: theme.txt2 }}>Annuler</Text>
               </TouchableOpacity>
               <TouchableOpacity style={{ flex: 2, backgroundColor: theme.bord, borderRadius: 12, padding: 14, alignItems: 'center' }} onPress={handlePlacerOffre} disabled={placing}>
