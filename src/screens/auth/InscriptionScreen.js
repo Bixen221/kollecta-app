@@ -6,6 +6,7 @@ import { useTheme } from '../../context/ThemeContext';
 import SelecteurPays from '../../components/SelecteurPays';
 import { PAYS, paysParDefaut } from '../../data/pays';
 import Logo from '../../components/Logo';
+import Icone from '../../components/Icone';
 
 export default function InscriptionScreen({ navigation }) {
   const { inscription } = useAuth();
@@ -146,7 +147,7 @@ export default function InscriptionScreen({ navigation }) {
               <View style={styles.inputRow}>
                 <TextInput style={[styles.input, { flex: 1, borderWidth: 0, paddingHorizontal: 0 }]} placeholder="8 caractères minimum" placeholderTextColor={theme.txt3} value={form.password} onChangeText={v => update('password', v)} secureTextEntry={!showPass} />
                 <TouchableOpacity onPress={() => setShowPass(!showPass)}>
-                  <Text style={{ fontSize: 18 }}>{showPass ? '🙈' : '👁'}</Text>
+                  <Icone nom={showPass ? 'oeilBarre' : 'oeil'} size={18} />
                 </TouchableOpacity>
               </View>
             </View>

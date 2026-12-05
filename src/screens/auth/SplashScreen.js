@@ -2,12 +2,13 @@ import React, { useRef, useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, FlatList, Dimensions, useWindowDimensions, Image } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
 import Logo from '../../components/Logo';
+import Icone from '../../components/Icone';
 
 const SLIDES = [
   {
-    emoji: '🎁',
+    emoji: 'cadeau',
     titre: 'Bienvenue sur Dieulo',
-    texte: 'La plateforme sénégalaise de dons et d\'enchères entre particuliers.',
+    texte: 'La plateforme sénégalaise de dons et de ventes entre particuliers.',
   },
   {
     image: require('../../../assets/onboarding-don.png'),
@@ -16,11 +17,11 @@ const SLIDES = [
   },
   {
     image: require('../../../assets/onboarding-enchere.png'),
-    titre: 'Enchérissez en direct',
-    texte: 'Vendez au meilleur prix ou faites une bonne affaire grâce aux enchères en temps réel.',
+    titre: 'Videz vos affaires',
+    texte: 'Vendez au meilleur prix ou faites une bonne affaire grâce aux ventes en temps réel.',
   },
   {
-    emoji: '💬',
+    emoji: 'message',
     titre: 'En toute confiance',
     texte: 'Échangez via la messagerie intégrée, sans exposer votre numéro, et consultez les avis vérifiés.',
   },
@@ -74,7 +75,7 @@ export default function SplashScreen({ navigation }) {
               </View>
             ) : (
               <View style={[styles.emojiWrap, { backgroundColor: theme.orl }]}>
-                <Text style={{ fontSize: 56 }}>{item.emoji}</Text>
+                <Icone nom={item.emoji} size={56} color={theme.or} />
               </View>
             )}
             <Text style={[styles.titre, { color: theme.txt }]}>{item.titre}</Text>

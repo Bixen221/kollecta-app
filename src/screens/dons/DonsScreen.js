@@ -5,6 +5,7 @@ import { useReservations } from '../../context/ReservationsContext';
 import { useTheme } from '../../context/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
 import Logo from '../../components/Logo';
+import Icone from '../../components/Icone';
 
 const { width } = Dimensions.get('window');
 const GRID_CARD_WIDTH = (width - 16 * 2 - 10) / 2;
@@ -70,7 +71,7 @@ export default function DonsScreen({ navigation }) {
         <View style={{ height: 100, justifyContent: 'center', alignItems: 'center', backgroundColor: don.type === 'nourriture' ? '#FFF8E8' : '#EAF5EE', position: 'relative' }}>
           {don.photos && don.photos[0]
             ? <Image source={{ uri: don.photos[0] }} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
-            : <Text style={{ fontSize: 36 }}>{don.type === 'nourriture' ? '🍱' : '📦'}</Text>
+            : <Icone nom={don.type === 'nourriture' ? 'repas' : 'objet'} size={36} />
           }
           {reserve && (
             <View style={{ position: 'absolute', top: 8, right: 8, backgroundColor: 'rgba(45,122,79,0.9)', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 20 }}>
@@ -79,14 +80,14 @@ export default function DonsScreen({ navigation }) {
           )}
           {don.urgent && (
             <View style={{ position: 'absolute', top: 8, left: 8, backgroundColor: 'rgba(204,34,34,0.9)', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 20 }}>
-              <Text style={{ color: 'white', fontSize: 9, fontWeight: '700' }}>🚨 Urgent</Text>
+              <Text style={{ color: 'white', fontSize: 9, fontWeight: '700' }}>Urgent</Text>
             </View>
           )}
         </View>
         <View style={{ padding: 12 }}>
           <Text style={{ fontSize: 14, fontWeight: '700', color: theme.txt, marginBottom: 3 }}>{don.titre}</Text>
           <Text style={{ fontSize: 11, color: theme.txt2 }}>{don.quartier} · {don.ville}</Text>
-          {reserve && <Text style={{ fontSize: 11, color: '#4ADE80', marginTop: 4, fontWeight: '600' }}>⏳ En attente de contact WhatsApp</Text>}
+          {reserve && <Text style={{ fontSize: 11, color: '#4ADE80', marginTop: 4, fontWeight: '600' }}>En attente de contact WhatsApp</Text>}
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
             <Text style={{ fontSize: 12, color: theme.txt2 }}>{don.prenom} {don.nom}</Text>
             {reserve ? (
@@ -121,7 +122,7 @@ export default function DonsScreen({ navigation }) {
         <View style={{ height: 90, justifyContent: 'center', alignItems: 'center', backgroundColor: don.type === 'nourriture' ? '#FFF8E8' : '#EAF5EE', position: 'relative' }}>
           {don.photos && don.photos[0]
             ? <Image source={{ uri: don.photos[0] }} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
-            : <Text style={{ fontSize: 30 }}>{don.type === 'nourriture' ? '🍱' : '📦'}</Text>
+            : <Icone nom={don.type === 'nourriture' ? 'repas' : 'objet'} size={30} />
           }
           {reserve && (
             <View style={{ position: 'absolute', top: 6, right: 6, backgroundColor: 'rgba(45,122,79,0.9)', paddingHorizontal: 7, paddingVertical: 3, borderRadius: 20 }}>
@@ -130,7 +131,7 @@ export default function DonsScreen({ navigation }) {
           )}
           {don.urgent && (
             <View style={{ position: 'absolute', top: 6, left: 6 }}>
-              <Text style={{ fontSize: 12 }}>🚨</Text>
+              <Icone nom="urgent" size={12} />
             </View>
           )}
         </View>
@@ -169,7 +170,7 @@ export default function DonsScreen({ navigation }) {
               style={{ padding: 8, borderRadius: 9, backgroundColor: vue === 'liste' ? theme.or : 'transparent' }}
               onPress={() => setVue('liste')}
             >
-              <Text style={{ fontSize: 15 }}>{vue === 'liste' ? '☰' : '☰'}</Text>
+              <Icone nom={vue === 'liste' ? 'objet' : 'objet'} size={15} />
             </TouchableOpacity>
             <TouchableOpacity
               style={{ padding: 8, borderRadius: 9, backgroundColor: vue === 'grille' ? theme.or : 'transparent' }}
@@ -179,12 +180,12 @@ export default function DonsScreen({ navigation }) {
             </TouchableOpacity>
           </View>
         </View>
-        <Text style={{ fontSize: 22, fontWeight: '800', color: theme.txt }}>🎁 Dons</Text>
+        <Text style={{ fontSize: 22, fontWeight: '800', color: theme.txt }}>Dons</Text>
         <Text style={{ fontSize: 12, color: theme.txt2, marginTop: 2, marginBottom: 14 }}>Trouvez un don près de chez vous</Text>
 
         {/* RECHERCHE */}
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: theme.card2, borderRadius: 11, padding: 10, borderWidth: 1, borderColor: theme.bd }}>
-          <Text style={{ fontSize: 14, color: theme.txt3 }}>🔍</Text>
+          <Icone nom="recherche" size={14} color={theme.txt3} />
           <TextInput
             style={{ flex: 1, fontSize: 13, color: theme.txt }}
             placeholder="Rechercher un don..."

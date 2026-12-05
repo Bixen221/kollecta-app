@@ -8,6 +8,7 @@ import * as ImagePicker from 'expo-image-picker';
 import api from '../../services/api';
 import * as SecureStore from 'expo-secure-store';
 import { useTheme } from '../../context/ThemeContext';
+import Icone from '../../components/Icone';
 
 const API_URL = 'https://kollecta-backend.onrender.com/api';
 
@@ -76,8 +77,8 @@ export default function PublierEnchereScreen({ navigation }) {
 
   const afficherChoix = () => {
     Alert.alert('Ajouter une photo', 'Choisissez une option', [
-      { text: '📷 Prendre une photo', onPress: () => ajouterPhoto('camera') },
-      { text: '🖼️ Galerie photo',     onPress: () => ajouterPhoto('galerie') },
+      { text: 'Prendre une photo', onPress: () => ajouterPhoto('camera') },
+      { text: 'Galerie photo',     onPress: () => ajouterPhoto('galerie') },
       { text: 'Annuler', style: 'cancel' },
     ]);
   };
@@ -128,11 +129,11 @@ export default function PublierEnchereScreen({ navigation }) {
 
       reinitialiser();
       Alert.alert(
-        '✅ Enchère lancée !',
-        'Votre enchère est maintenant en direct sur Dieulo.\n\nVoulez-vous lancer une autre enchère ?',
+        'Vente lancée !',
+        'Votre vente est maintenant en direct sur Dieulo.\n\nVoulez-vous lancer une autre vente ?',
         [
           { text: 'Non, retour', onPress: () => navigation.goBack() },
-          { text: 'Oui, nouvelle enchère' },
+          { text: 'Oui, nouvelle vente' },
         ]
       );
     } catch (err) {
@@ -149,7 +150,7 @@ export default function PublierEnchereScreen({ navigation }) {
       <ScrollView>
         <View style={styles.header}>
           <TouchableOpacity onPress={() => navigation.goBack()}><Text style={styles.backTxt}>← Retour</Text></TouchableOpacity>
-          <Text style={styles.titre}>Lancer une enchère</Text>
+          <Text style={styles.titre}>Vider un objet</Text>
           <Text style={styles.sous}>Vendez au meilleur prix sur Dieulo</Text>
         </View>
 
@@ -167,7 +168,7 @@ export default function PublierEnchereScreen({ navigation }) {
             </View>
             {form.photos.length === 0 ? (
               <TouchableOpacity style={styles.photoPlaceholder} onPress={afficherChoix}>
-                <Text style={{ fontSize: 30, marginBottom: 8 }}>📷</Text>
+                <Icone nom="photo" size={30} />
                 <Text style={styles.photoTxt}>Ajouter des photos</Text>
                 <Text style={styles.photoSous}>Maximum 5 · Recommandé</Text>
               </TouchableOpacity>
@@ -226,12 +227,12 @@ export default function PublierEnchereScreen({ navigation }) {
               />
               <Text style={styles.prixSuffix}>FCFA</Text>
             </View>
-            <Text style={styles.prixHint}>Les enchérisseurs devront proposer un montant supérieur</Text>
+            <Text style={styles.prixHint}>Les acheteurs devront proposer un montant supérieur</Text>
           </View>
 
           {/* DURÉE */}
           <View style={styles.section}>
-            <Text style={styles.sectionTitre}>Durée de l'enchère</Text>
+            <Text style={styles.sectionTitre}>Durée de la vente</Text>
             <View style={styles.dureeGrid}>
               {DUREES.map(d => (
                 <TouchableOpacity
@@ -245,7 +246,7 @@ export default function PublierEnchereScreen({ navigation }) {
             </View>
             <View style={styles.dureeInfo}>
               <Text style={styles.dureeInfoTxt}>
-                ⏱ L'enchère se terminera dans <Text style={{ color: theme.or, fontWeight: '700' }}>{dureeSelectionnee?.label}</Text>
+                La vente se terminera dans <Text style={{ color: theme.or, fontWeight: '700' }}>{dureeSelectionnee?.label}</Text>
               </Text>
             </View>
           </View>
@@ -283,11 +284,11 @@ export default function PublierEnchereScreen({ navigation }) {
           )}
 
           <TouchableOpacity style={[styles.btnPublier, loading && { opacity: 0.7 }]} onPress={handlePublier} disabled={loading}>
-            {loading ? <ActivityIndicator color={theme.isDark ? '#0E0A08' : '#FFFFFF'} /> : <Text style={styles.btnPublierTxt}>🔨 Lancer l'enchère</Text>}
+            {loading ? <ActivityIndicator color={theme.isDark ? '#0E0A08' : '#FFFFFF'} /> : <Text style={styles.btnPublierTxt}>Mettre en vente</Text>}
           </TouchableOpacity>
 
           <TouchableOpacity style={{ alignItems: 'center', padding: 12, marginTop: 8 }} onPress={reinitialiser}>
-            <Text style={{ fontSize: 13, color: theme.txt2, fontWeight: '600' }}>🗑️ Réinitialiser</Text>
+            <Text style={{ fontSize: 13, color: theme.txt2, fontWeight: '600' }}>Réinitialiser</Text>
           </TouchableOpacity>
 
           <Text style={{ textAlign: 'center', fontSize: 11, color: theme.txt2, marginTop: 8 }}>En publiant, vous acceptez les conditions Dieulo</Text>

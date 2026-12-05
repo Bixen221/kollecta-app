@@ -18,7 +18,7 @@ const discovery = {
 const redirectUri = AuthSession.makeRedirectUri();
 
 // Cette URL doit être ajoutée dans Google Cloud Console → Identifiants → ton Client ID Web → "URI de redirection autorisés"
-console.log('🔗 REDIRECT URI GOOGLE A AUTORISER :', redirectUri);
+console.log('REDIRECT URI GOOGLE A AUTORISER :', redirectUri);
 
 export default function GoogleAuthButton() {
   const { connexionAvecGoogle } = useAuth();

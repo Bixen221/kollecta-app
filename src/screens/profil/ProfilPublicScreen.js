@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator } from 'react-native';
 import api from '../../services/api';
 import { useTheme } from '../../context/ThemeContext';
+import Icone from '../../components/Icone';
 
 export default function ProfilPublicScreen({ route, navigation }) {
   const { userId, nom, prenom } = route.params;
@@ -31,7 +32,7 @@ export default function ProfilPublicScreen({ route, navigation }) {
   const Etoiles = ({ note, taille = 14 }) => (
     <View style={{ flexDirection: 'row' }}>
       {[1, 2, 3, 4, 5].map(n => (
-        <Text key={n} style={{ fontSize: taille, opacity: n <= note ? 1 : 0.25 }}>⭐</Text>
+        <Text key={n} style={{ fontSize: taille, opacity: n <= note ? 1 : 0.25 }}></Text>
       ))}
     </View>
   );
@@ -67,7 +68,7 @@ export default function ProfilPublicScreen({ route, navigation }) {
                   return (
                     <View key={note} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 6 }}>
                       <Text style={{ fontSize: 11, color: theme.txt2, width: 12 }}>{note}</Text>
-                      <Text style={{ fontSize: 11 }}>⭐</Text>
+                      <Icone nom="etoile" size={11} />
                       <View style={{ flex: 1, height: 6, backgroundColor: theme.bd, borderRadius: 10, overflow: 'hidden' }}>
                         <View style={{ width: pourcent+'%', height: '100%', backgroundColor: theme.or, borderRadius: 10 }} />
                       </View>
@@ -87,7 +88,7 @@ export default function ProfilPublicScreen({ route, navigation }) {
 
             {evaluations.length === 0
               ? <View style={{ alignItems: 'center', marginTop: 30, paddingHorizontal: 40 }}>
-                  <Text style={{ fontSize: 40, marginBottom: 12 }}>⭐</Text>
+                  <Icone nom="etoile" size={40} />
                   <Text style={{ fontSize: 14, color: theme.txt2, textAlign: 'center' }}>
                     Aucun avis pour le moment.
                   </Text>

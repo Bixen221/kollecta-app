@@ -8,6 +8,7 @@ import * as ImagePicker from 'expo-image-picker';
 import api from '../../services/api';
 import * as SecureStore from 'expo-secure-store';
 import { useTheme } from '../../context/ThemeContext';
+import Icone from '../../components/Icone';
 
 const API_URL = 'https://kollecta-backend.onrender.com/api';
 
@@ -70,8 +71,8 @@ export default function PublierDonScreen({ navigation }) {
 
   const afficherChoix = () => {
     Alert.alert('Ajouter une photo', 'Choisissez une option', [
-      { text: '📷 Prendre une photo', onPress: () => ajouterPhoto('camera') },
-      { text: '🖼️ Galerie photo',     onPress: () => ajouterPhoto('galerie') },
+      { text: 'Prendre une photo', onPress: () => ajouterPhoto('camera') },
+      { text: 'Galerie photo',     onPress: () => ajouterPhoto('galerie') },
       { text: 'Annuler', style: 'cancel' },
     ]);
   };
@@ -117,7 +118,7 @@ export default function PublierDonScreen({ navigation }) {
 
       reinitialiser();
       Alert.alert(
-        '✅ Don publié !',
+        'Don publié !',
         'Votre annonce est visible par la communauté.\n\nVoulez-vous publier un autre don ?',
         [
           { text: 'Non, retour', onPress: () => navigation.goBack() },
@@ -147,11 +148,11 @@ export default function PublierDonScreen({ navigation }) {
             <Text style={styles.sectionTitre}>Type de don *</Text>
             <View style={styles.typeRow}>
               <TouchableOpacity style={[styles.typeBtn, form.type==='nourriture' && styles.typeBtnAct]} onPress={() => { update('type','nourriture'); update('categorie',''); }}>
-                <Text style={styles.typeEmoji}>🍱</Text>
+                <Icone nom="repas" size={18} />
                 <Text style={[styles.typeTxt, form.type==='nourriture' && styles.typeTxtAct]}>Nourriture</Text>
               </TouchableOpacity>
               <TouchableOpacity style={[styles.typeBtn, form.type==='materiel' && styles.typeBtnAct]} onPress={() => { update('type','materiel'); update('categorie',''); }}>
-                <Text style={styles.typeEmoji}>📦</Text>
+                <Icone nom="objet" size={18} />
                 <Text style={[styles.typeTxt, form.type==='materiel' && styles.typeTxtAct]}>Matériel</Text>
               </TouchableOpacity>
             </View>
@@ -170,7 +171,7 @@ export default function PublierDonScreen({ navigation }) {
 
             {form.photos.length === 0 ? (
               <TouchableOpacity style={styles.photoPlaceholder} onPress={afficherChoix}>
-                <Text style={{ fontSize: 30, marginBottom: 8 }}>📷</Text>
+                <Icone nom="photo" size={30} />
                 <Text style={styles.photoTxt}>Ajouter des photos</Text>
                 <Text style={styles.photoSous}>Maximum 5 · Optionnel</Text>
               </TouchableOpacity>
@@ -221,7 +222,7 @@ export default function PublierDonScreen({ navigation }) {
               <View style={{ flex: 2 }}>
                 <Text style={styles.label}>Urgent ?</Text>
                 <TouchableOpacity style={[styles.urgentBtn, form.urgent && styles.urgentBtnAct]} onPress={() => update('urgent', !form.urgent)}>
-                  <Text style={[styles.urgentTxt, form.urgent && { color: theme.bord }]}>{form.urgent ? '🚨 Oui, urgent' : 'Non urgent'}</Text>
+                  <Text style={[styles.urgentTxt, form.urgent && { color: theme.bord }]}>{form.urgent ? 'Oui, urgent' : 'Non urgent'}</Text>
                 </TouchableOpacity>
               </View>
             </View>
@@ -241,7 +242,7 @@ export default function PublierDonScreen({ navigation }) {
           </TouchableOpacity>
 
           <TouchableOpacity style={{ alignItems: 'center', padding: 12, marginTop: 8 }} onPress={reinitialiser}>
-            <Text style={{ fontSize: 13, color: theme.txt2, fontWeight: '600' }}>🗑️ Réinitialiser le formulaire</Text>
+            <Text style={{ fontSize: 13, color: theme.txt2, fontWeight: '600' }}>Réinitialiser le formulaire</Text>
           </TouchableOpacity>
 
           <Text style={{ textAlign: 'center', fontSize: 11, color: theme.txt2, marginTop: 8 }}>En publiant, vous acceptez les conditions Dieulo</Text>

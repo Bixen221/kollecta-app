@@ -76,7 +76,7 @@ export default function ConversationScreen({ route, navigation }) {
           </Text>
           {conversation?.entite_titre && (
             <Text style={{ fontSize: 11, color: theme.or }} numberOfLines={1}>
-              {conversation.entite_type === 'don' ? '🎁' : '🔨'} {conversation.entite_titre}
+              {conversation.entite_titre}
               {conversation.entite_numero ? ' · ID: #'+String(conversation.entite_numero).padStart(5, '0') : ''}
             </Text>
           )}

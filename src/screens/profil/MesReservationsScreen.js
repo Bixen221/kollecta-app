@@ -4,6 +4,7 @@ import api from '../../services/api';
 import { useTheme } from '../../context/ThemeContext';
 import { useReservations } from '../../context/ReservationsContext';
 import EvaluationModal from '../../components/EvaluationModal';
+import Icone from '../../components/Icone';
 
 export default function MesReservationsScreen({ navigation }) {
   const { theme }  = useTheme();
@@ -43,12 +44,12 @@ export default function MesReservationsScreen({ navigation }) {
 
   const getStatutLabel = (statut) => {
     const map = {
-      en_attente:         { label: '⏳ En attente',         color: theme.or },
-      contacte:           { label: '📱 Contacté',           color: '#4ADE80' },
-      confirme_proprio:   { label: '✅ Proprio a confirmé', color: '#4ADE80' },
-      confirme_demandeur: { label: '✅ Vous avez confirmé', color: '#4ADE80' },
-      cloture:            { label: '🎉 Don reçu',           color: theme.gr },
-      annule:             { label: '❌ Annulé',             color: '#FF6B6B' },
+      en_attente:         { label: 'En attente',         color: theme.or },
+      contacte:           { label: 'Contacté',           color: '#4ADE80' },
+      confirme_proprio:   { label: 'Proprio a confirmé', color: '#4ADE80' },
+      confirme_demandeur: { label: 'Vous avez confirmé', color: '#4ADE80' },
+      cloture:            { label: 'Don reçu',           color: theme.gr },
+      annule:             { label: 'Annulé',             color: '#FF6B6B' },
     };
     return map[statut] || { label: statut, color: theme.txt2 };
   };
@@ -70,7 +71,7 @@ export default function MesReservationsScreen({ navigation }) {
     try {
       await api.post('/dons/reservations/'+resa.id+'/confirmer', { role: 'demandeur' });
       charger();
-      Alert.alert('✅ Merci !', 'Le don a été confirmé et clôturé.');
+      Alert.alert('Merci !', 'Le don a été confirmé et clôturé.');
     } catch (err) { Alert.alert('Erreur', err.message); }
   };
 
@@ -87,7 +88,7 @@ export default function MesReservationsScreen({ navigation }) {
         <View style={{ height: 100, justifyContent: 'center', alignItems: 'center', backgroundColor: theme.card2 }}>
           {resa.photos && resa.photos[0]
             ? <Image source={{ uri: resa.photos[0] }} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
-            : <Text style={{ fontSize: 32 }}>{resa.type === 'nourriture' ? '🍱' : '📦'}</Text>
+            : <Icone nom={resa.type === 'nourriture' ? 'repas' : 'objet'} size={32} />
           }
         </View>
         <View style={{ padding: 12 }}>
@@ -106,7 +107,7 @@ export default function MesReservationsScreen({ navigation }) {
           {besoinConfirmation && (
             <View style={{ backgroundColor: 'rgba(45,122,79,0.15)', borderRadius: 10, padding: 10, marginBottom: 10, borderWidth: 1, borderColor: 'rgba(45,122,79,0.3)' }}>
               <Text style={{ fontSize: 12, color: '#4ADE80', fontWeight: '600', marginBottom: 6 }}>
-                ✅ Avez-vous reçu ce don ?
+                Avez-vous reçu ce don ?
               </Text>
               <View style={{ flexDirection: 'row', gap: 8 }}>
                 <TouchableOpacity
@@ -135,7 +136,7 @@ export default function MesReservationsScreen({ navigation }) {
                 donTitre:  resa.titre,
               })}
             >
-              <Text style={{ fontSize: 12, fontWeight: '700', color: theme.or }}>⭐ Évaluer {resa.prenom}</Text>
+              <Text style={{ fontSize: 12, fontWeight: '700', color: theme.or }}>Évaluer {resa.prenom}</Text>
             </TouchableOpacity>
           )}
 
@@ -167,7 +168,7 @@ export default function MesReservationsScreen({ navigation }) {
         <TouchableOpacity onPress={() => navigation.goBack()} style={{ marginBottom: 12 }}>
           <Text style={{ fontSize: 13, color: theme.txt2, fontWeight: '600' }}>← Retour</Text>
         </TouchableOpacity>
-        <Text style={{ fontSize: 22, fontWeight: '800', color: theme.txt }}>📋 Mes réservations</Text>
+        <Text style={{ fontSize: 22, fontWeight: '800', color: theme.txt }}>Mes réservations</Text>
         <Text style={{ fontSize: 12, color: theme.txt2, marginTop: 2 }}>{enCours.length} en cours · {termines.length} complétées</Text>
       </View>
 

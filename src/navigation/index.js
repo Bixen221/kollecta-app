@@ -26,6 +26,7 @@ import ModifierProfilScreen  from '../screens/profil/ModifierProfilScreen';
 import ParametresScreen      from '../screens/profil/ParametresScreen';
 import MessagesScreen        from '../screens/profil/MessagesScreen';
 import ConversationScreen    from '../screens/profil/ConversationScreen';
+import Icone from '../components/Icone';
 
 const Tab  = createBottomTabNavigator();
 const Stack = createStackNavigator();
@@ -102,7 +103,7 @@ const TabNavigation = ({ navigation }) => {
           const icons = {
             Accueil:  focused ? 'home'   : 'home-outline',
             Dons:     focused ? 'gift'   : 'gift-outline',
-            Enchères: focused ? 'hammer' : 'hammer-outline',
+            Enchères: focused ? 'pricetag' : 'pricetag-outline',
             Profil:   focused ? 'person' : 'person-outline',
           };
           return <Ionicons name={icons[route.name]} size={22} color={color} />;
@@ -117,7 +118,7 @@ const TabNavigation = ({ navigation }) => {
         listeners={{ tabPress: e => { e.preventDefault(); navigation.navigate('ModalPublier'); } }}
         options={{ tabBarLabel: '' }}
       />
-      <Tab.Screen name="Enchères"  component={EncheresStack} />
+      <Tab.Screen name="Enchères"  component={EncheresStack} options={{ tabBarLabel: 'Vider' }} />
       <Tab.Screen
         name="Profil"
         component={ProfilStack}
@@ -143,7 +144,7 @@ const ModalPublierScreen = ({ navigation }) => {
 
         <TouchableOpacity style={[styles.choixBtn, { backgroundColor: theme.card2, borderColor: theme.bd }]} onPress={() => navigation.replace('PublierDon')}>
           <View style={[styles.choixIco, { backgroundColor: '#FFF8E8' }]}>
-            <Text style={{ fontSize: 28 }}>🍱</Text>
+            <Icone nom="repas" size={28} />
           </View>
           <View style={styles.choixTxt}>
             <Text style={[styles.choixTitre, { color: theme.txt }]}>Don</Text>
@@ -154,10 +155,10 @@ const ModalPublierScreen = ({ navigation }) => {
 
         <TouchableOpacity style={[styles.choixBtn, { backgroundColor: theme.card2, borderColor: theme.bd }]} onPress={() => navigation.replace('PublierEnchere')}>
           <View style={[styles.choixIco, { backgroundColor: theme.orl }]}>
-            <Text style={{ fontSize: 28 }}>🔨</Text>
+            <Icone nom="vente" size={28} />
           </View>
           <View style={styles.choixTxt}>
-            <Text style={[styles.choixTitre, { color: theme.txt }]}>Enchère</Text>
+            <Text style={[styles.choixTitre, { color: theme.txt }]}>Vente</Text>
             <Text style={[styles.choixSous, { color: theme.txt2 }]}>Vendez au meilleur prix en temps réel</Text>
           </View>
           <Text style={[styles.choixArr, { color: theme.txt3 }]}>›</Text>

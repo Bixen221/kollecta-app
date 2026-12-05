@@ -7,6 +7,7 @@ import api from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import ImageViewer from '../../components/ImageViewer';
+import Icone from '../../components/Icone';
 
 export default function DetailDonScreen({ route, navigation }) {
   const { donId } = route.params;
@@ -56,7 +57,7 @@ export default function DetailDonScreen({ route, navigation }) {
       await api.post('/dons/'+donId+'/reserver');
       setDejaReserve(true);
       setShowModal(false);
-      Alert.alert('✅ Demande envoyée !', "Le propriétaire vous contactera s'il vous choisit.", [{ text: 'OK' }]);
+      Alert.alert('Demande envoyée !', "Le propriétaire vous contactera s'il vous choisit.", [{ text: 'OK' }]);
       charger();
     } catch (err) {
       Alert.alert('Erreur', err.message);
@@ -137,7 +138,7 @@ export default function DetailDonScreen({ route, navigation }) {
           <ImageViewer
             photos={photos}
             style={{ width: '100%', height: '100%', backgroundColor: don?.type === 'nourriture' ? '#FFF8E8' : '#EAF5EE' }}
-            defaultEmoji={don?.type === 'nourriture' ? '🍱' : '📦'}
+            defaultEmoji={don?.type === 'nourriture' ? '' : ''}
           />
           <TouchableOpacity
             style={{ position: 'absolute', top: 50, left: 16, backgroundColor: 'rgba(0,0,0,0.4)', paddingHorizontal: 14, paddingVertical: 7, borderRadius: 20 }}
@@ -164,7 +165,7 @@ export default function DetailDonScreen({ route, navigation }) {
             </View>
             {don?.urgent && (
               <View style={{ backgroundColor: '#FFECEC', paddingHorizontal: 10, paddingVertical: 3, borderRadius: 20 }}>
-                <Text style={{ fontSize: 11, fontWeight: '600', color: '#CC2222' }}>🚨 Urgent</Text>
+                <Text style={{ fontSize: 11, fontWeight: '600', color: '#CC2222' }}>Urgent</Text>
               </View>
             )}
             {dejaReserve && (
@@ -175,12 +176,12 @@ export default function DetailDonScreen({ route, navigation }) {
           </View>
 
           <Text style={{ fontSize: 22, fontWeight: '800', color: theme.txt, marginBottom: 6 }}>{don?.titre}</Text>
-          <Text style={{ fontSize: 13, color: theme.txt2, marginBottom: 16 }}>📍 {don?.quartier}, {don?.ville}</Text>
+          <Text style={{ fontSize: 13, color: theme.txt2, marginBottom: 16 }}>{don?.quartier}, {don?.ville}</Text>
 
           {/* INFO RESERVATION */}
           {dejaReserve && (
             <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 12, backgroundColor: theme.grl, borderRadius: 12, padding: 14, marginBottom: 16, borderWidth: 1, borderColor: theme.gr }}>
-              <Text style={{ fontSize: 20 }}>⏳</Text>
+              <Icone nom="attente" size={20} />
               <View style={{ flex: 1 }}>
                 <Text style={{ fontSize: 13, fontWeight: '700', color: theme.gr, marginBottom: 3 }}>Demande envoyée</Text>
                 <Text style={{ fontSize: 12, color: theme.txt2, lineHeight: 18 }}>Le propriétaire vous contactera s'il vous choisit.</Text>
@@ -218,7 +219,7 @@ export default function DetailDonScreen({ route, navigation }) {
               style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: theme.card2, borderRadius: 12, padding: 14, marginBottom: 20, borderWidth: 1, borderColor: theme.bd }}
               onPress={handleContacter}
             >
-              <Text style={{ fontSize: 16 }}>💬</Text>
+              <Icone nom="message" size={16} />
               <Text style={{ fontSize: 14, fontWeight: '700', color: theme.txt }}>Contacter le propriétaire</Text>
             </TouchableOpacity>
           )}
@@ -262,7 +263,7 @@ export default function DetailDonScreen({ route, navigation }) {
                             style={{ flex: 1, borderRadius: 8, padding: 8, alignItems: 'center', borderWidth: 1, borderColor: theme.bd }}
                             onPress={() => handleContacterCandidat(c.demandeur_id)}
                           >
-                            <Text style={{ fontSize: 11, fontWeight: '700', color: theme.txt }}>💬 Message</Text>
+                            <Text style={{ fontSize: 11, fontWeight: '700', color: theme.txt }}>Message</Text>
                           </TouchableOpacity>
                           {c.whatsapp && (
                             <TouchableOpacity
@@ -282,7 +283,7 @@ export default function DetailDonScreen({ route, navigation }) {
                           style={{ flex: 1, borderRadius: 8, padding: 8, alignItems: 'center', borderWidth: 1, borderColor: theme.bd }}
                           onPress={() => handleContacterCandidat(c.demandeur_id)}
                         >
-                          <Text style={{ fontSize: 11, fontWeight: '700', color: theme.txt }}>💬 Message</Text>
+                          <Text style={{ fontSize: 11, fontWeight: '700', color: theme.txt }}>Message</Text>
                         </TouchableOpacity>
                         <TouchableOpacity
                           style={{ flex: 1, borderRadius: 8, padding: 8, alignItems: 'center', backgroundColor: theme.bord, opacity: choixEnCours === c.id ? 0.6 : 1 }}
@@ -311,7 +312,7 @@ export default function DetailDonScreen({ route, navigation }) {
               </View>
               <View>
                 <Text style={{ fontSize: 15, fontWeight: '700', color: theme.txt }}>{don?.prenom} {don?.nom}</Text>
-                <Text style={{ fontSize: 12, color: theme.txt2, marginTop: 2 }}>⭐ {don?.note_moyenne} · {don?.nb_dons} dons</Text>
+                <Text style={{ fontSize: 12, color: theme.txt2, marginTop: 2 }}>{don?.note_moyenne} · {don?.nb_dons} dons</Text>
               </View>
               <Text style={{ fontSize: 16, color: theme.txt3, marginLeft: 'auto' }}>›</Text>
             </TouchableOpacity>
@@ -321,7 +322,7 @@ export default function DetailDonScreen({ route, navigation }) {
           {estProprio && (
             <View style={{ flexDirection: 'row', gap: 10, marginTop: 10 }}>
               <TouchableOpacity style={{ flex: 1, backgroundColor: theme.card2, borderRadius: 10, padding: 12, alignItems: 'center', borderWidth: 1, borderColor: theme.bd }}>
-                <Text style={{ color: theme.or, fontWeight: '700' }}>✏️ Modifier</Text>
+                <Text style={{ color: theme.or, fontWeight: '700' }}>Modifier</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 style={{ flex: 1, backgroundColor: '#3A1A1A', borderRadius: 10, padding: 12, alignItems: 'center', borderWidth: 1, borderColor: '#FF6B6B' }}
@@ -333,7 +334,7 @@ export default function DetailDonScreen({ route, navigation }) {
                   }},
                 ])}
               >
-                <Text style={{ color: '#FF6B6B', fontWeight: '700' }}>🗑️ Supprimer</Text>
+                <Text style={{ color: '#FF6B6B', fontWeight: '700' }}>Supprimer</Text>
               </TouchableOpacity>
             </View>
           )}
@@ -363,7 +364,7 @@ export default function DetailDonScreen({ route, navigation }) {
               Le propriétaire sera notifié de votre candidature et pourra vous choisir parmi les demandeurs.
             </Text>
             <View style={{ backgroundColor: theme.card2, borderRadius: 12, padding: 14, marginBottom: 16, borderWidth: 1, borderColor: theme.bd }}>
-              <Text style={{ fontSize: 14, color: theme.txt, marginBottom: 4 }}>{don?.type === 'nourriture' ? '🍱' : '📦'} <Text style={{ fontWeight: '700' }}>{don?.titre}</Text></Text>
+              <Text style={{ fontSize: 14, color: theme.txt, marginBottom: 4 }}>{don?.type === 'nourriture' ? '' : ''} <Text style={{ fontWeight: '700' }}>{don?.titre}</Text></Text>
               <Text style={{ fontSize: 12, color: theme.txt2 }}>{don?.prenom} {don?.nom} · {don?.quartier}</Text>
             </View>
             <View style={{ flexDirection: 'row', gap: 10 }}>

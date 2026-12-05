@@ -42,7 +42,7 @@ export async function enregistrerPourNotifications() {
     }
 
     await api.post('/auth/fcm-token', { token, plateforme: Platform.OS });
-    console.log('✅ Token FCM enregistré.');
+    console.log('Token FCM enregistré.');
     return token;
   } catch (err) {
     console.error('Erreur enregistrement token push:', err.message);

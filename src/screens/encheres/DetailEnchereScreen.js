@@ -10,6 +10,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import * as SecureStore from 'expo-secure-store';
 import ImageViewer from '../../components/ImageViewer';
+import Icone from '../../components/Icone';
 
 const API_URL = 'https://kollecta-backend.onrender.com';
 
@@ -132,7 +133,7 @@ export default function DetailEnchereScreen({ route, navigation }) {
       <ScrollView>
         {/* IMAGE */}
         <View style={{ height: 260, position: 'relative' }}>
-          <ImageViewer photos={photos} style={{ width: '100%', height: '100%', backgroundColor: theme.card2 }} defaultEmoji="📦" />
+          <ImageViewer photos={photos} style={{ width: '100%', height: '100%', backgroundColor: theme.card2 }} defaultEmoji='objet' />
           <TouchableOpacity
             style={{ position: 'absolute', top: 50, left: 16, backgroundColor: 'rgba(0,0,0,0.4)', paddingHorizontal: 14, paddingVertical: 7, borderRadius: 20 }}
             onPress={() => navigation.goBack()}
@@ -141,12 +142,12 @@ export default function DetailEnchereScreen({ route, navigation }) {
           </TouchableOpacity>
           {estEnCours && (
             <View style={{ position: 'absolute', top: 50, right: 16, backgroundColor: theme.bord, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 20 }}>
-              <Text style={{ color: 'white', fontSize: 11, fontWeight: '700' }}>🔴 EN DIRECT</Text>
+              <Text style={{ color: 'white', fontSize: 11, fontWeight: '700' }}>EN DIRECT</Text>
             </View>
           )}
           {connected && (
             <View style={{ position: 'absolute', bottom: 12, right: 16, backgroundColor: 'rgba(45,122,79,0.8)', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 20 }}>
-              <Text style={{ color: 'white', fontSize: 10, fontWeight: '700' }}>⚡ Temps réel</Text>
+              <Text style={{ color: 'white', fontSize: 10, fontWeight: '700' }}>Temps réel</Text>
             </View>
           )}
         </View>
@@ -156,13 +157,13 @@ export default function DetailEnchereScreen({ route, navigation }) {
             <Text style={{ fontSize: 11, fontWeight: '700', color: theme.txt3, marginBottom: 4 }}>ID: #{String(enchere.numero).padStart(5, '0')}</Text>
           )}
           <Text style={{ fontSize: 22, fontWeight: '800', color: theme.txt, marginBottom: 6 }}>{enchere?.titre}</Text>
-          <Text style={{ fontSize: 13, color: theme.txt2, marginBottom: 16 }}>📍 {enchere?.quartier}, {enchere?.ville}</Text>
+          <Text style={{ fontSize: 13, color: theme.txt2, marginBottom: 16 }}>{enchere?.quartier}, {enchere?.ville}</Text>
 
           {/* TIMER */}
           {estEnCours && temps && (
             <View style={{ backgroundColor: temps.urgent ? 'rgba(204,34,34,0.12)' : theme.card2, borderRadius: 14, padding: 16, marginBottom: 14, alignItems: 'center', borderWidth: 1, borderColor: temps.urgent ? theme.bord : theme.bd }}>
               <Text style={{ fontSize: 11, color: theme.txt2, fontWeight: '700', textTransform: 'uppercase', marginBottom: 6 }}>Temps restant</Text>
-              <Text style={{ fontSize: 28, fontWeight: '800', color: temps.urgent ? '#FF4444' : theme.or }}>⏱ {temps.texte}</Text>
+              <Text style={{ fontSize: 28, fontWeight: '800', color: temps.urgent ? '#FF4444' : theme.or }}>{temps.texte}</Text>
             </View>
           )}
 
@@ -171,11 +172,11 @@ export default function DetailEnchereScreen({ route, navigation }) {
             <View>
               <Text style={{ fontSize: 11, color: theme.txt2, fontWeight: '700', textTransform: 'uppercase', marginBottom: 4 }}>Offre actuelle</Text>
               <Text style={{ fontSize: 28, fontWeight: '800', color: theme.bord }}>{enchere?.offre_actuelle?.toLocaleString()} FCFA</Text>
-              <Text style={{ fontSize: 12, color: theme.txt2, marginTop: 4 }}>🙋 {enchere?.nb_offres} enchères</Text>
+              <Text style={{ fontSize: 12, color: theme.txt2, marginTop: 4 }}>{enchere?.nb_offres} offres</Text>
             </View>
             {estGagnant && estEnCours && (
               <View style={{ backgroundColor: theme.orl, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 12, borderWidth: 1, borderColor: theme.or }}>
-                <Text style={{ fontSize: 12, fontWeight: '700', color: theme.or }}>🏆 Vous menez !</Text>
+                <Text style={{ fontSize: 12, fontWeight: '700', color: theme.or }}>Vous menez !</Text>
               </View>
             )}
           </Animated.View>
@@ -200,7 +201,7 @@ export default function DetailEnchereScreen({ route, navigation }) {
               </View>
               <View>
                 <Text style={{ fontSize: 15, fontWeight: '700', color: theme.txt }}>{enchere?.prenom} {enchere?.nom}</Text>
-                <Text style={{ fontSize: 12, color: theme.txt2, marginTop: 2 }}>⭐ {enchere?.note_moyenne}</Text>
+                <Text style={{ fontSize: 12, color: theme.txt2, marginTop: 2 }}>{enchere?.note_moyenne}</Text>
               </View>
               <Text style={{ fontSize: 16, color: theme.txt3, marginLeft: 'auto' }}>›</Text>
             </TouchableOpacity>
@@ -234,13 +235,13 @@ export default function DetailEnchereScreen({ route, navigation }) {
       {!estVendeur && estTerminee && estGagnant && (
         <View style={{ padding: 16, paddingBottom: 32, backgroundColor: theme.bg, borderTopWidth: 1, borderTopColor: theme.bd }}>
           <View style={{ backgroundColor: theme.orl, borderRadius: 12, padding: 14, marginBottom: 12, alignItems: 'center' }}>
-            <Text style={{ fontSize: 14, fontWeight: '700', color: theme.or }}>🏆 Félicitations, vous avez remporté cette enchère !</Text>
+            <Text style={{ fontSize: 14, fontWeight: '700', color: theme.or }}>Félicitations, vous avez remporté cette vente !</Text>
           </View>
           <TouchableOpacity
             style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: theme.bord, borderRadius: 14, padding: 16 }}
             onPress={handleContacter}
           >
-            <Text style={{ fontSize: 16 }}>💬</Text>
+            <Icone nom="message" size={16} />
             <Text style={{ fontSize: 16, fontWeight: '800', color: 'white' }}>Contacter le vendeur</Text>
           </TouchableOpacity>
         </View>
@@ -253,7 +254,7 @@ export default function DetailEnchereScreen({ route, navigation }) {
             style={{ backgroundColor: theme.bord, borderRadius: 14, padding: 16, alignItems: 'center' }}
             onPress={() => { setMontant(String(enchere.offre_actuelle + 1000)); setShowModal(true); }}
           >
-            <Text style={{ fontSize: 16, fontWeight: '800', color: 'white' }}>🔨 Placer une offre</Text>
+            <Text style={{ fontSize: 16, fontWeight: '800', color: 'white' }}>Placer une offre</Text>
           </TouchableOpacity>
         </View>
       )}
@@ -285,7 +286,7 @@ export default function DetailEnchereScreen({ route, navigation }) {
                 <Text style={{ fontSize: 14, fontWeight: '700', color: theme.txt2 }}>Annuler</Text>
               </TouchableOpacity>
               <TouchableOpacity style={{ flex: 2, backgroundColor: theme.bord, borderRadius: 12, padding: 14, alignItems: 'center' }} onPress={handlePlacerOffre} disabled={placing}>
-                {placing ? <ActivityIndicator color="white" /> : <Text style={{ fontSize: 14, fontWeight: '700', color: 'white' }}>🔨 Enchérir</Text>}
+                {placing ? <ActivityIndicator color="white" /> : <Text style={{ fontSize: 14, fontWeight: '700', color: 'white' }}>Faire une offre</Text>}
               </TouchableOpacity>
             </View>
           </View>

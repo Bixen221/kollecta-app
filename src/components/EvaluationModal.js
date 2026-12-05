@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, Modal, TouchableOpacity, TextInput, ActivityIndicator, Alert, KeyboardAvoidingView, Platform } from 'react-native';
 import api from '../services/api';
 import { useTheme } from '../context/ThemeContext';
+import Icone from './Icone';
 
 export default function EvaluationModal({ visible, onClose, evalueId, evalueNom, donId, donTitre, onSuccess }) {
   const { theme } = useTheme();
@@ -26,7 +27,7 @@ export default function EvaluationModal({ visible, onClose, evalueId, evalueNom,
       setNote(0);
       setCommentaire('');
       onClose();
-      Alert.alert('✅ Merci !', 'Votre évaluation a été enregistrée.');
+      Alert.alert('Merci !', 'Votre évaluation a été enregistrée.');
       if (onSuccess) onSuccess();
     } catch (err) {
       Alert.alert('Erreur', err.message);
@@ -42,14 +43,14 @@ export default function EvaluationModal({ visible, onClose, evalueId, evalueNom,
         <View style={{ backgroundColor: theme.card, borderRadius: 24, padding: 20, paddingBottom: 36 }}>
           <View style={{ width: 36, height: 4, backgroundColor: theme.bd, borderRadius: 2, alignSelf: 'center', marginBottom: 16 }} />
 
-          <Text style={{ fontSize: 18, fontWeight: '800', color: theme.txt, marginBottom: 4 }}>⭐ Évaluer {evalueNom}</Text>
+          <Text style={{ fontSize: 18, fontWeight: '800', color: theme.txt, marginBottom: 4 }}>Évaluer {evalueNom}</Text>
           <Text style={{ fontSize: 13, color: theme.txt2, marginBottom: 20 }}>Don : {donTitre}</Text>
 
           {/* ETOILES */}
           <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 10, marginBottom: 8 }}>
             {[1, 2, 3, 4, 5].map(n => (
               <TouchableOpacity key={n} onPress={() => setNote(n)}>
-                <Text style={{ fontSize: 40, opacity: n <= note ? 1 : 0.25 }}>⭐</Text>
+                <Icone nom="etoile" size={40} />
               </TouchableOpacity>
             ))}
           </View>
@@ -85,7 +86,7 @@ export default function EvaluationModal({ visible, onClose, evalueId, evalueNom,
             >
               {loading
                 ? <ActivityIndicator color="#0E0A08" />
-                : <Text style={{ fontSize: 14, fontWeight: '700', color: '#0E0A08' }}>⭐ Envoyer</Text>
+                : <Text style={{ fontSize: 14, fontWeight: '700', color: '#0E0A08' }}>Envoyer</Text>
               }
             </TouchableOpacity>
           </View>

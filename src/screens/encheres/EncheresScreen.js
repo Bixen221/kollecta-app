@@ -4,6 +4,7 @@ import api from '../../services/api';
 import { useTheme } from '../../context/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
 import Logo from '../../components/Logo';
+import Icone from '../../components/Icone';
 
 const { width } = Dimensions.get('window');
 const GRID_CARD_WIDTH = (width - 16 * 2 - 10) / 2;
@@ -60,16 +61,16 @@ export default function EncheresScreen({ navigation }) {
       <View style={{ height: 130, justifyContent: 'center', alignItems: 'center', backgroundColor: theme.card2, position: 'relative' }}>
         {e.photos && e.photos[0]
           ? <Image source={{ uri: e.photos[0] }} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
-          : <Text style={{ fontSize: 44 }}>📦</Text>
+          : <Icone nom="objet" size={44} />
         }
         <View style={{ position: 'absolute', top: 10, left: 10, backgroundColor: e.statut === 'en_cours' ? theme.bord : theme.card, paddingHorizontal: 9, paddingVertical: 3, borderRadius: 20, borderWidth: 1, borderColor: theme.bd }}>
           <Text style={{ fontSize: 10, fontWeight: '700', color: e.statut === 'en_cours' ? 'white' : theme.or }}>
-            {e.statut === 'en_cours' ? '🔴 EN DIRECT' : e.statut === 'a_venir' ? 'À venir' : 'Terminée'}
+            {e.statut === 'en_cours' ? 'EN DIRECT' : e.statut === 'a_venir' ? 'À venir' : 'Terminée'}
           </Text>
         </View>
         {e.statut === 'en_cours' && (
           <View style={{ position: 'absolute', bottom: 10, right: 10, backgroundColor: 'rgba(0,0,0,0.72)', paddingHorizontal: 9, paddingVertical: 3, borderRadius: 20 }}>
-            <Text style={{ fontSize: 10, fontWeight: '700', color: '#C9A84C' }}>⏱ {getTempsRestant(e.fin_le)}</Text>
+            <Text style={{ fontSize: 10, fontWeight: '700', color: '#C9A84C' }}>{getTempsRestant(e.fin_le)}</Text>
           </View>
         )}
       </View>
@@ -79,11 +80,11 @@ export default function EncheresScreen({ navigation }) {
           <View>
             <Text style={{ fontSize: 10, color: theme.txt2, marginBottom: 2 }}>Offre actuelle</Text>
             <Text style={{ fontSize: 18, fontWeight: '800', color: theme.bord }}>{e.offre_actuelle?.toLocaleString()} FCFA</Text>
-            <Text style={{ fontSize: 10, color: theme.txt2 }}>🙋 {e.nb_offres} enchères</Text>
+            <Text style={{ fontSize: 10, color: theme.txt2 }}>{e.nb_offres} offres</Text>
           </View>
           <View style={{ backgroundColor: e.statut === 'en_cours' ? theme.bord : theme.txt3, borderRadius: 10, paddingHorizontal: 16, paddingVertical: 9 }}>
             <Text style={{ fontSize: 12, fontWeight: '700', color: 'white' }}>
-              {e.statut === 'en_cours' ? 'Enchérir →' : 'Voir'}
+              {e.statut === 'en_cours' ? 'Faire une offre →' : 'Voir'}
             </Text>
           </View>
         </View>
@@ -99,18 +100,18 @@ export default function EncheresScreen({ navigation }) {
       <View style={{ height: 100, justifyContent: 'center', alignItems: 'center', backgroundColor: theme.card2, position: 'relative' }}>
         {e.photos && e.photos[0]
           ? <Image source={{ uri: e.photos[0] }} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
-          : <Text style={{ fontSize: 32 }}>📦</Text>
+          : <Icone nom="objet" size={32} />
         }
         <View style={{ position: 'absolute', top: 6, left: 6, backgroundColor: e.statut === 'en_cours' ? theme.bord : theme.card, paddingHorizontal: 7, paddingVertical: 2, borderRadius: 20, borderWidth: 1, borderColor: theme.bd }}>
           <Text style={{ fontSize: 8, fontWeight: '700', color: e.statut === 'en_cours' ? 'white' : theme.or }}>
-            {e.statut === 'en_cours' ? '🔴 DIRECT' : e.statut === 'a_venir' ? 'À venir' : 'Fin'}
+            {e.statut === 'en_cours' ? 'DIRECT' : e.statut === 'a_venir' ? 'À venir' : 'Fin'}
           </Text>
         </View>
       </View>
       <View style={{ padding: 9 }}>
         <Text style={{ fontSize: 12, fontWeight: '700', color: theme.txt, marginBottom: 4 }} numberOfLines={1}>{e.titre}</Text>
         <Text style={{ fontSize: 13, fontWeight: '800', color: theme.bord, marginBottom: 2 }}>{e.offre_actuelle?.toLocaleString()} F</Text>
-        <Text style={{ fontSize: 9, color: theme.txt2 }}>🙋 {e.nb_offres} offres</Text>
+        <Text style={{ fontSize: 9, color: theme.txt2 }}>{e.nb_offres} offres</Text>
       </View>
     </TouchableOpacity>
   );
@@ -136,15 +137,15 @@ export default function EncheresScreen({ navigation }) {
             </TouchableOpacity>
           </View>
         </View>
-        <Text style={{ fontSize: 22, fontWeight: '800', color: theme.txt }}>🔨 Enchères</Text>
-        <Text style={{ fontSize: 12, color: theme.txt2, marginTop: 2, marginBottom: 14 }}>Misez sur les meilleures offres</Text>
+        <Text style={{ fontSize: 22, fontWeight: '800', color: theme.txt }}>Vider</Text>
+        <Text style={{ fontSize: 12, color: theme.txt2, marginTop: 2, marginBottom: 14 }}>Achetez au meilleur prix</Text>
 
         {/* RECHERCHE */}
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: theme.card2, borderRadius: 11, padding: 10, borderWidth: 1, borderColor: theme.bd }}>
-          <Text style={{ fontSize: 14, color: theme.txt3 }}>🔍</Text>
+          <Icone nom="recherche" size={14} color={theme.txt3} />
           <TextInput
             style={{ flex: 1, fontSize: 13, color: theme.txt }}
-            placeholder="Rechercher une enchère..."
+            placeholder="Rechercher une vente..."
             placeholderTextColor={theme.txt3}
             value={recherche}
             onChangeText={setRecherche}
@@ -187,7 +188,7 @@ export default function EncheresScreen({ navigation }) {
           >
             {encheresFiltres.length === 0
               ? <Text style={{ textAlign: 'center', color: theme.txt2, marginTop: 40, fontSize: 14 }}>
-                  {recherche ? 'Aucun résultat pour "'+recherche+'"' : 'Aucune enchère disponible.'}
+                  {recherche ? 'Aucun résultat pour "'+recherche+'"' : 'Aucune vente disponible.'}
                 </Text>
               : vue === 'liste'
                 ? encheresFiltres.map(e => <CarteListe key={e.id} e={e} />)

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, Switch, Alert } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
+import Icone from '../../components/Icone';
 
 export default function ParametresScreen({ navigation }) {
   const { theme, isDark, toggleTheme } = useTheme();
@@ -24,7 +25,7 @@ export default function ParametresScreen({ navigation }) {
   const ToggleItem = ({ ico, titre, sous, value, onChange }) => (
     <View style={{ flexDirection: 'row', alignItems: 'center', padding: 14, borderBottomWidth: 1, borderBottomColor: theme.bd }}>
       <View style={{ width: 34, height: 34, borderRadius: 9, backgroundColor: theme.card2, justifyContent: 'center', alignItems: 'center', marginRight: 12 }}>
-        <Text style={{ fontSize: 16 }}>{ico}</Text>
+        <Icone nom={ico} size={16} />
       </View>
       <View style={{ flex: 1 }}>
         <Text style={{ fontSize: 14, fontWeight: '600', color: theme.txt }}>{titre}</Text>
@@ -37,7 +38,7 @@ export default function ParametresScreen({ navigation }) {
   const LinkItem = ({ ico, titre, sous, onPress, danger }) => (
     <TouchableOpacity style={{ flexDirection: 'row', alignItems: 'center', padding: 14, borderBottomWidth: 1, borderBottomColor: theme.bd }} onPress={onPress}>
       <View style={{ width: 34, height: 34, borderRadius: 9, backgroundColor: danger ? '#3A1A1A' : theme.card2, justifyContent: 'center', alignItems: 'center', marginRight: 12 }}>
-        <Text style={{ fontSize: 16 }}>{ico}</Text>
+        <Icone nom={ico} size={16} />
       </View>
       <View style={{ flex: 1 }}>
         <Text style={{ fontSize: 14, fontWeight: '600', color: danger ? '#FF6B6B' : theme.txt }}>{titre}</Text>
@@ -53,13 +54,13 @@ export default function ParametresScreen({ navigation }) {
         <TouchableOpacity onPress={() => navigation.goBack()} style={{ marginBottom: 12 }}>
           <Text style={{ fontSize: 13, color: theme.txt2, fontWeight: '600' }}>← Retour</Text>
         </TouchableOpacity>
-        <Text style={{ fontSize: 22, fontWeight: '800', color: theme.txt }}>⚙️ Paramètres</Text>
+        <Text style={{ fontSize: 22, fontWeight: '800', color: theme.txt }}>Paramètres</Text>
       </View>
 
       <ScrollView style={{ marginTop: 16 }}>
         <Section titre="Apparence">
           <ToggleItem
-            ico={isDark ? '🌙' : '☀️'}
+            ico={isDark ? 'lune' : 'soleil'}
             titre={isDark ? 'Mode sombre' : 'Mode clair'}
             sous="Changer l'apparence de l'app"
             value={isDark}
@@ -68,26 +69,26 @@ export default function ParametresScreen({ navigation }) {
         </Section>
 
         <Section titre="Notifications">
-          <ToggleItem ico="🎁" titre="Dons" sous="Nouvelles réservations et confirmations" value={notifDons} onChange={setNotifDons} />
-          <ToggleItem ico="🔨" titre="Enchères" sous="Nouvelles offres et résultats" value={notifEncheres} onChange={setNotifEncheres} />
-          <ToggleItem ico="💬" titre="Messages" sous="Nouvelles conversations" value={notifMessages} onChange={setNotifMessages} />
+          <ToggleItem ico="cadeau" titre="Dons" sous="Nouvelles réservations et confirmations" value={notifDons} onChange={setNotifDons} />
+          <ToggleItem ico="vente" titre="Vider" sous="Nouvelles offres et résultats" value={notifEncheres} onChange={setNotifEncheres} />
+          <ToggleItem ico="message" titre="Messages" sous="Nouvelles conversations" value={notifMessages} onChange={setNotifMessages} />
         </Section>
 
         <Section titre="Confidentialité">
-          <LinkItem ico="👁" titre="Visibilité du profil" sous="Qui peut voir votre profil" onPress={() => {}} />
-          <LinkItem ico="🔒" titre="Changer le mot de passe" sous="Modifier votre mot de passe" onPress={() => {}} />
-          <LinkItem ico="📱" titre="Numéro WhatsApp" sous="Gérer l'affichage de votre numéro" onPress={() => {}} />
+          <LinkItem ico="oeil" titre="Visibilité du profil" sous="Qui peut voir votre profil" onPress={() => {}} />
+          <LinkItem ico="cadenas" titre="Changer le mot de passe" sous="Modifier votre mot de passe" onPress={() => {}} />
+          <LinkItem ico="telephone" titre="Numéro WhatsApp" sous="Gérer l'affichage de votre numéro" onPress={() => {}} />
         </Section>
 
         <Section titre="À propos">
-          <LinkItem ico="📋" titre="Conditions d'utilisation" onPress={() => {}} />
-          <LinkItem ico="🔐" titre="Politique de confidentialité" onPress={() => {}} />
+          <LinkItem ico="document" titre="Conditions d'utilisation" onPress={() => {}} />
+          <LinkItem ico="bouclier" titre="Politique de confidentialité" onPress={() => {}} />
           <LinkItem ico="ℹ️" titre="Version de l'app" sous="Dieulo v1.0.0" onPress={() => {}} />
         </Section>
 
         <Section titre="Compte">
           <LinkItem
-            ico="🗑️"
+            ico="corbeille"
             titre="Supprimer mon compte"
             sous="Cette action est irréversible"
             danger

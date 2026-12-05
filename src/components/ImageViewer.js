@@ -3,17 +3,18 @@ import {
   View, Image, Modal, TouchableOpacity, ScrollView,
   Dimensions, Text, StatusBar
 } from 'react-native';
+import Icone from './Icone';
 
 const { width, height } = Dimensions.get('window');
 
-export default function ImageViewer({ photos, style, defaultEmoji = '📦' }) {
+export default function ImageViewer({ photos, style, defaultEmoji = 'objet' }) {
   const [modalVisible,  setModalVisible]  = useState(false);
   const [indexActuel,   setIndexActuel]   = useState(0);
 
   if (!photos || photos.length === 0) {
     return (
       <View style={[{ justifyContent: 'center', alignItems: 'center' }, style]}>
-        <Text style={{ fontSize: 60 }}>{defaultEmoji}</Text>
+        <Icone nom={defaultEmoji} size={60} />
       </View>
     );
   }
@@ -41,7 +42,7 @@ export default function ImageViewer({ photos, style, defaultEmoji = '📦' }) {
             borderRadius: 20
           }}>
             <Text style={{ color: 'white', fontSize: 11, fontWeight: '700' }}>
-              📷 {photos.length}
+              {photos.length}
             </Text>
           </View>
         )}

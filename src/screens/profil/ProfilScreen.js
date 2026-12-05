@@ -5,6 +5,7 @@ import { useNotifications } from '../../context/NotificationsContext';
 import { useMessages } from '../../context/MessagesContext';
 import { useTheme } from '../../context/ThemeContext';
 import Logo from '../../components/Logo';
+import Icone from '../../components/Icone';
 
 export default function ProfilScreen({ navigation }) {
   const { user, deconnexion } = useAuth();
@@ -25,7 +26,7 @@ export default function ProfilScreen({ navigation }) {
       onPress={onPress}
     >
       <View style={{ width: 34, height: 34, borderRadius: 9, backgroundColor: theme.card2, justifyContent: 'center', alignItems: 'center', marginRight: 12 }}>
-        <Text style={{ fontSize: 16 }}>{ico}</Text>
+        <Icone nom={ico} size={16} />
       </View>
       <View style={{ flex: 1 }}>
         <Text style={{ fontSize: 14, fontWeight: '600', color: theme.txt }}>{titre}</Text>
@@ -52,10 +53,10 @@ export default function ProfilScreen({ navigation }) {
           }
         </View>
         <Text style={{ fontSize: 18, fontWeight: '800', color: theme.or }}>{user?.prenom} {user?.nom}</Text>
-        <Text style={{ fontSize: 12, color: theme.txt2, marginTop: 3 }}>📍 {user?.quartier || 'Dakar'}</Text>
+        <Text style={{ fontSize: 12, color: theme.txt2, marginTop: 3 }}>{user?.quartier || 'Dakar'}</Text>
         <View style={{ backgroundColor: theme.orl, paddingHorizontal: 12, paddingVertical: 4, borderRadius: 20, marginTop: 8, borderWidth: 1, borderColor: theme.bd }}>
           <Text style={{ fontSize: 10, fontWeight: '600', color: theme.or }}>
-            {user?.verifie ? '✅ Compte vérifié' : '⏳ Non vérifié'} · Membre Dieulo
+            {user?.verifie ? 'Compte vérifié' : 'Non vérifié'} · Membre Dieulo
           </Text>
         </View>
       </View>
@@ -64,8 +65,8 @@ export default function ProfilScreen({ navigation }) {
       <View style={{ flexDirection: 'row', margin: 16, backgroundColor: theme.bd, borderRadius: 14, overflow: 'hidden', gap: 1 }}>
         {[
           [user?.nb_dons || 0,        'Dons faits'],
-          [user?.note_moyenne || '0', 'Note ⭐'],
-          [0,                          'Enchères'],
+          [user?.note_moyenne || '0', 'Note '],
+          [0,                          'Ventes'],
         ].map(([n, l]) => (
           <View key={l} style={{ flex: 1, padding: 12, alignItems: 'center', backgroundColor: theme.card }}>
             <Text style={{ fontSize: 17, fontWeight: '800', color: theme.bord }}>{n}</Text>
@@ -79,42 +80,42 @@ export default function ProfilScreen({ navigation }) {
         <Text style={{ fontSize: 10, fontWeight: '700', color: theme.txt3, letterSpacing: 0.5 }}>MON ACTIVITÉ</Text>
       </View>
       <MenuItem
-        ico="🎁"
+        ico="cadeau"
         titre="Mes dons publiés"
         sous="Gérer mes annonces actives"
         onPress={() => navigation.navigate('MesDons')}
       />
       <MenuItem
-        ico="📋"
+        ico="document"
         titre="Mes réservations"
         sous="Suivre mes demandes de dons"
         onPress={() => navigation.navigate('MesReservations')}
       />
       <MenuItem
-        ico="🔨"
-        titre="Mes enchères"
-        sous="Voir mes enchères en cours"
+        ico="vente"
+        titre="Mes ventes"
+        sous="Voir mes ventes en cours"
         onPress={() => {}}
       />
       <MenuItem
-        ico="🔔"
+        ico="cloche"
         titre="Notifications"
         sous="Vos alertes et mises à jour"
         onPress={() => navigation.navigate('Notifications')}
         badge={nonLues > 0 ? nonLues : null}
       />
-      <MenuItem ico="💬" titre="Messages" sous="Conversations actives" onPress={() => navigation.navigate('Messages')} badge={messagesNonLus > 0 ? messagesNonLus : null} />
+      <MenuItem ico="message" titre="Messages" sous="Conversations actives" onPress={() => navigation.navigate('Messages')} badge={messagesNonLus > 0 ? messagesNonLus : null} />
 
       {/* COMPTE */}
       <View style={{ paddingHorizontal: 16, paddingVertical: 8, backgroundColor: theme.bg, marginTop: 8 }}>
         <Text style={{ fontSize: 10, fontWeight: '700', color: theme.txt3, letterSpacing: 0.5 }}>MON COMPTE</Text>
       </View>
-      <MenuItem ico="✏️" titre="Modifier mon profil" onPress={() => navigation.navigate('ModifierProfil')} />
+      <MenuItem ico="crayon" titre="Modifier mon profil" onPress={() => navigation.navigate('ModifierProfil')} />
 
       {/* TOGGLE THEME */}
       <View style={{ flexDirection: 'row', alignItems: 'center', padding: 14, paddingHorizontal: 16, backgroundColor: theme.card, borderBottomWidth: 1, borderBottomColor: theme.bd }}>
         <View style={{ width: 34, height: 34, borderRadius: 9, backgroundColor: theme.card2, justifyContent: 'center', alignItems: 'center', marginRight: 12 }}>
-          <Text style={{ fontSize: 16 }}>{isDark ? '🌙' : '☀️'}</Text>
+          <Icone nom={isDark ? 'lune' : 'soleil'} size={16} />
         </View>
         <View style={{ flex: 1 }}>
           <Text style={{ fontSize: 14, fontWeight: '600', color: theme.txt }}>{isDark ? 'Mode sombre' : 'Mode clair'}</Text>
@@ -128,7 +129,7 @@ export default function ProfilScreen({ navigation }) {
         />
       </View>
 
-      <MenuItem ico="⚙️" titre="Paramètres" sous="Notifications, confidentialité" onPress={() => navigation.navigate('Parametres')} />
+      <MenuItem ico="reglages" titre="Paramètres" sous="Notifications, confidentialité" onPress={() => navigation.navigate('Parametres')} />
 
       {/* DECONNEXION */}
       <View style={{ padding: 16, marginTop: 8 }}>

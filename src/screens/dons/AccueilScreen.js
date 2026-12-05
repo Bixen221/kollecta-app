@@ -7,6 +7,7 @@ import { useReservations } from '../../context/ReservationsContext';
 import { useNotifications } from '../../context/NotificationsContext';
 import { useMessages } from '../../context/MessagesContext';
 import Logo from '../../components/Logo';
+import Icone from '../../components/Icone';
 
 export default function AccueilScreen({ navigation }) {
   const { user }                          = useAuth();
@@ -57,13 +58,13 @@ export default function AccueilScreen({ navigation }) {
       <View style={[s.header, { backgroundColor: theme.hdr }]}>
         <View style={s.hdrRow}>
           <View>
-            <Text style={[s.hdrSous, { color: theme.txt2 }]}>📍 Dakar, Sénégal</Text>
+            <Text style={[s.hdrSous, { color: theme.txt2 }]}>Dakar, Sénégal</Text>
             <Logo height={30} />
           </View>
           <View style={{ flexDirection: 'row', gap: 8 }}>
             <TouchableOpacity style={[s.notifBtn, { backgroundColor: theme.orl }]}
   onPress={() => navigation.navigate('Profil', { screen: 'Messages' })}>
-    <Text style={{ fontSize: 18 }}>💬</Text>
+    <Icone nom="message" size={18} />
     {messagesNonLus > 0 && (
       <View style={{ position: 'absolute', top: -2, right: -2, backgroundColor: theme.bord, borderRadius: 9, minWidth: 18, height: 18, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 4, borderWidth: 1.5, borderColor: theme.hdr }}>
         <Text style={{ fontSize: 9, fontWeight: '800', color: 'white' }}>{messagesNonLus > 9 ? '9+' : messagesNonLus}</Text>
@@ -72,7 +73,7 @@ export default function AccueilScreen({ navigation }) {
   </TouchableOpacity>
             <TouchableOpacity style={[s.notifBtn, { backgroundColor: theme.orl }]}
   onPress={() => navigation.navigate('Profil', { screen: 'Notifications' })}>
-    <Text style={{ fontSize: 18 }}>🔔</Text>
+    <Icone nom="cloche" size={18} />
     {nonLues > 0 && (
       <View style={{ position: 'absolute', top: -2, right: -2, backgroundColor: theme.bord, borderRadius: 9, minWidth: 18, height: 18, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 4, borderWidth: 1.5, borderColor: theme.hdr }}>
         <Text style={{ fontSize: 9, fontWeight: '800', color: 'white' }}>{nonLues > 9 ? '9+' : nonLues}</Text>
@@ -84,10 +85,10 @@ export default function AccueilScreen({ navigation }) {
 
         {/* BARRE DE RECHERCHE */}
         <View style={[s.srch, { backgroundColor: theme.card2, borderColor: theme.bd }]}>
-          <Text style={{ fontSize: 14, color: theme.txt3 }}>🔍</Text>
+          <Icone nom="recherche" size={14} color={theme.txt3} />
           <TextInput
             style={[s.srchInput, { color: theme.txt }]}
-            placeholder="Don, enchère, quartier..."
+            placeholder="Don, vente, quartier..."
             placeholderTextColor={theme.txt3}
             value={recherche}
             onChangeText={setRecherche}
@@ -104,28 +105,17 @@ export default function AccueilScreen({ navigation }) {
       {!recherche && (
         <View style={[s.hero, { backgroundColor: theme.card2, borderColor: theme.bd }]}>
           <View style={[s.heroTag, { backgroundColor: theme.orl }]}>
-            <Text style={[s.heroTagTxt, { color: theme.or }]}>✦ Ensemble on est plus forts</Text>
+            <Text style={[s.heroTagTxt, { color: theme.or }]}>Ensemble on est plus forts</Text>
           </View>
-          <Text style={[s.heroTitre, { color: theme.txt }]}>Donnez, recevez,{'\n'}changez des vies</Text>
-          <Text style={[s.heroSous, { color: theme.txt2 }]}>12 000+ membres actifs au Sénégal</Text>
+          <Text style={[s.heroTitre, { color: theme.txt }]}>Donne ce qui dort chez toi.{'\n'}Prends ce dont tu as besoin.</Text>
+          <Text style={[s.heroSous, { color: theme.txt2 }]}>Dons gratuits et ventes entre voisins, partout au Sénégal</Text>
         </View>
       )}
 
-      {/* STATS */}
-      {!recherche && (
-        <View style={s.stats}>
-          {[['12k+', 'Membres'], ['3 400', 'Dons actifs'], ['847', 'Enchères']].map(([n, l]) => (
-            <View key={l} style={[s.stat, { backgroundColor: theme.card, borderColor: theme.bd }]}>
-              <Text style={[s.statN, { color: theme.bord }]}>{n}</Text>
-              <Text style={[s.statL, { color: theme.txt2 }]}>{l}</Text>
-            </View>
-          ))}
-        </View>
-      )}
 
       {/* DONS */}
       <View style={s.secHdr}>
-        <Text style={[s.secTitre, { color: theme.txt }]}>🎁 Dons récents</Text>
+        <Text style={[s.secTitre, { color: theme.txt }]}>Dons récents</Text>
         <TouchableOpacity onPress={() => navigation.navigate('Dons')}>
           <Text style={[s.voirTout, { color: theme.bord, fontWeight: '800' }]}>Voir tout →</Text>
         </TouchableOpacity>
@@ -145,13 +135,13 @@ export default function AccueilScreen({ navigation }) {
                 <View style={[s.cardImg, { backgroundColor: don.type === 'nourriture' ? '#FFF8E8' : '#EAF5EE' }]}>
   {don.photos && don.photos[0]
     ? <Image source={{ uri: don.photos[0] }} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
-    : <Text style={{ fontSize: 36 }}>{don.type === 'nourriture' ? '🍱' : '📦'}</Text>
+    : <Icone nom={don.type === 'nourriture' ? 'repas' : 'objet'} size={36} />
   }
                   {reserve && (
                     <View style={s.reserveTag}><Text style={s.reserveTagTxt}>✓ Réservé</Text></View>
                   )}
                   {don.urgent && (
-                    <View style={s.urgentTag}><Text style={s.urgentTagTxt}>🚨</Text></View>
+                    <View style={s.urgentTag}><Icone nom="urgent" size={18} /></View>
                   )}
                 </View>
                 <View style={s.cardBody}>
@@ -172,7 +162,7 @@ export default function AccueilScreen({ navigation }) {
 
       {/* ENCHERES */}
       <View style={[s.secHdr, { marginTop: 8 }]}>
-        <Text style={[s.secTitre, { color: theme.txt }]}>🔨 Enchères en cours</Text>
+        <Text style={[s.secTitre, { color: theme.txt }]}>Ventes en cours</Text>
         <TouchableOpacity onPress={() => navigation.navigate('Enchères')}>
           <Text style={[s.voirTout, { color: theme.bord, fontWeight: '800' }]}>Voir tout →</Text>
         </TouchableOpacity>
@@ -180,7 +170,7 @@ export default function AccueilScreen({ navigation }) {
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={s.hScroll}>
         {encheresFiltres.length === 0
-          ? <Text style={[s.vide, { color: theme.txt2 }]}>Aucune enchère en cours</Text>
+          ? <Text style={[s.vide, { color: theme.txt2 }]}>Aucune vente en cours</Text>
           : encheresFiltres.map(e => (
             <TouchableOpacity
               key={e.id}
@@ -190,16 +180,16 @@ export default function AccueilScreen({ navigation }) {
               <View style={[s.cardImg, { backgroundColor: '#2A1E18' }]}>
   {e.photos && e.photos[0]
     ? <Image source={{ uri: e.photos[0] }} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
-    : <Text style={{ fontSize: 36 }}>📦</Text>
+    : <Icone nom="objet" size={36} />
   }
                 <View style={[s.liveBadge, { backgroundColor: theme.bord }]}>
-                  <Text style={s.liveBadgeTxt}>🔴 DIRECT</Text>
+                  <Text style={s.liveBadgeTxt}>DIRECT</Text>
                 </View>
               </View>
               <View style={s.cardBody}>
                 <Text style={[s.cardTitre, { color: theme.txt }]} numberOfLines={1}>{e.titre}</Text>
                 <Text style={[s.cardPrix, { color: theme.bord }]}>{e.offre_actuelle?.toLocaleString()} FCFA</Text>
-                <Text style={[s.cardSous, { color: theme.txt2 }]}>🙋 {e.nb_offres} enchères</Text>
+                <Text style={[s.cardSous, { color: theme.txt2 }]}>{e.nb_offres} offres</Text>
               </View>
             </TouchableOpacity>
           ))

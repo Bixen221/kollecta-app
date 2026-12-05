@@ -5,6 +5,7 @@ import * as SecureStore from 'expo-secure-store';
 import api from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
+import Icone from '../../components/Icone';
 
 const API_URL = 'https://kollecta-backend.onrender.com/api';
 
@@ -27,8 +28,8 @@ export default function ModifierProfilScreen({ navigation }) {
 
   const choisirPhoto = () => {
     Alert.alert('Photo de profil', 'Choisissez une option', [
-      { text: '📷 Prendre une photo', onPress: () => lancerPicker('camera') },
-      { text: '🖼️ Galerie photo',     onPress: () => lancerPicker('galerie') },
+      { text: 'Prendre une photo', onPress: () => lancerPicker('camera') },
+      { text: 'Galerie photo',     onPress: () => lancerPicker('galerie') },
       { text: 'Annuler', style: 'cancel' },
     ]);
   };
@@ -96,7 +97,7 @@ export default function ModifierProfilScreen({ navigation }) {
 
       await api.put('/auth/profil', form);
 
-      Alert.alert('✅ Profil mis à jour !', 'Vos informations ont été sauvegardées.', [
+      Alert.alert('Profil mis à jour !', 'Vos informations ont été sauvegardées.', [
         { text: 'OK', onPress: () => navigation.goBack() }
       ]);
     } catch (err) {
@@ -113,7 +114,7 @@ export default function ModifierProfilScreen({ navigation }) {
           <TouchableOpacity onPress={() => navigation.goBack()} style={{ marginBottom: 12 }}>
             <Text style={{ fontSize: 13, color: theme.txt2, fontWeight: '600' }}>← Retour</Text>
           </TouchableOpacity>
-          <Text style={{ fontSize: 22, fontWeight: '800', color: theme.txt }}>✏️ Modifier mon profil</Text>
+          <Text style={{ fontSize: 22, fontWeight: '800', color: theme.txt }}>Modifier mon profil</Text>
         </View>
 
         <View style={{ padding: 16 }}>
@@ -127,7 +128,7 @@ export default function ModifierProfilScreen({ navigation }) {
                 }
               </View>
               <View style={{ position: 'absolute', bottom: 0, right: 0, width: 30, height: 30, borderRadius: 15, backgroundColor: theme.or, justifyContent: 'center', alignItems: 'center', borderWidth: 2, borderColor: theme.bg }}>
-                <Text style={{ fontSize: 14 }}>📷</Text>
+                <Icone nom="photo" size={14} />
               </View>
             </TouchableOpacity>
             <Text style={{ fontSize: 12, color: theme.txt2, marginTop: 10 }}>Touchez pour changer la photo</Text>

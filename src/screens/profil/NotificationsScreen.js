@@ -2,16 +2,17 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator, RefreshControl } from 'react-native';
 import api from '../../services/api';
 import { useTheme } from '../../context/ThemeContext';
+import Icone from '../../components/Icone';
 
 const TYPES_NOTIF = {
-  reservation:          { ico: '🎁', couleur: '#C9A84C', bg: 'rgba(201,168,76,0.12)' },
-  contact:              { ico: '📱', couleur: '#25D366', bg: 'rgba(37,211,102,0.12)' },
-  confirmation_requise: { ico: '✅', couleur: '#2D7A4F', bg: 'rgba(45,122,79,0.12)' },
-  don_cloture:          { ico: '🎉', couleur: '#2D7A4F', bg: 'rgba(45,122,79,0.12)' },
-  don_supprime:         { ico: '❌', couleur: '#CC2222', bg: 'rgba(204,34,34,0.12)' },
-  enchere_offre:        { ico: '🔨', couleur: '#C9A84C', bg: 'rgba(201,168,76,0.12)' },
-  enchere_gagnant:      { ico: '🏆', couleur: '#C9A84C', bg: 'rgba(201,168,76,0.12)' },
-  enchere_termine:      { ico: '🔔', couleur: '#6B6B6B', bg: 'rgba(107,107,107,0.12)' },
+  reservation:          { ico: 'cadeau', couleur: '#C9A84C', bg: 'rgba(201,168,76,0.12)' },
+  contact:              { ico: 'telephone', couleur: '#25D366', bg: 'rgba(37,211,102,0.12)' },
+  confirmation_requise: { ico: 'valide', couleur: '#2D7A4F', bg: 'rgba(45,122,79,0.12)' },
+  don_cloture:          { ico: 'fete', couleur: '#2D7A4F', bg: 'rgba(45,122,79,0.12)' },
+  don_supprime:         { ico: 'annule', couleur: '#CC2222', bg: 'rgba(204,34,34,0.12)' },
+  enchere_offre:        { ico: 'vente', couleur: '#C9A84C', bg: 'rgba(201,168,76,0.12)' },
+  enchere_gagnant:      { ico: 'trophee', couleur: '#C9A84C', bg: 'rgba(201,168,76,0.12)' },
+  enchere_termine:      { ico: 'cloche', couleur: '#6B6B6B', bg: 'rgba(107,107,107,0.12)' },
 };
 
 const formaterTemps = (date) => {
@@ -78,7 +79,7 @@ export default function NotificationsScreen({ navigation }) {
         </TouchableOpacity>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
           <View>
-            <Text style={{ fontSize: 22, fontWeight: '800', color: theme.txt }}>🔔 Notifications</Text>
+            <Text style={{ fontSize: 22, fontWeight: '800', color: theme.txt }}>Notifications</Text>
             <Text style={{ fontSize: 12, color: theme.txt2, marginTop: 2 }}>
               {nonLues > 0 ? nonLues+' non lue'+(nonLues > 1 ? 's' : '') : 'Tout lu'}
             </Text>
@@ -101,10 +102,10 @@ export default function NotificationsScreen({ navigation }) {
           >
             {notifs.length === 0 ? (
               <View style={{ alignItems: 'center', marginTop: 60, paddingHorizontal: 40 }}>
-                <Text style={{ fontSize: 48, marginBottom: 16 }}>🔔</Text>
+                <Icone nom="cloche" size={48} />
                 <Text style={{ fontSize: 18, fontWeight: '700', color: theme.txt, marginBottom: 8 }}>Aucune notification</Text>
                 <Text style={{ fontSize: 14, color: theme.txt2, textAlign: 'center', lineHeight: 20 }}>
-                  Vos notifications apparaîtront ici — réservations, confirmations, enchères...
+                  Vos notifications apparaîtront ici — réservations, confirmations, ventes...
                 </Text>
               </View>
             ) : (
@@ -142,7 +143,7 @@ export default function NotificationsScreen({ navigation }) {
 }
 
 const NotifCard = ({ notif, theme, onPress }) => {
-  const type = TYPES_NOTIF[notif.type] || { ico: '🔔', couleur: '#6B6B6B', bg: 'rgba(107,107,107,0.1)' };
+  const type = TYPES_NOTIF[notif.type] || { ico: 'cloche', couleur: '#6B6B6B', bg: 'rgba(107,107,107,0.1)' };
   return (
     <TouchableOpacity
       onPress={onPress}
@@ -158,7 +159,7 @@ const NotifCard = ({ notif, theme, onPress }) => {
       }}
     >
       <View style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: type.bg, justifyContent: 'center', alignItems: 'center', marginRight: 12, flexShrink: 0 }}>
-        <Text style={{ fontSize: 18 }}>{type.ico}</Text>
+        <Icone nom={type.ico} size={18} />
       </View>
       <View style={{ flex: 1 }}>
         <Text style={{ fontSize: 13, fontWeight: notif.lu ? '600' : '700', color: theme.txt, marginBottom: 3 }}>{notif.titre}</Text>

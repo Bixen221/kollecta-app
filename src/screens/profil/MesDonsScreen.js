@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator, RefreshControl, Alert, Image } from 'react-native';
 import api from '../../services/api';
 import { useTheme } from '../../context/ThemeContext';
+import Icone from '../../components/Icone';
 
 export default function MesDonsScreen({ navigation }) {
   const { theme }    = useTheme();
@@ -45,7 +46,7 @@ export default function MesDonsScreen({ navigation }) {
         <View style={{ height: 80, justifyContent: 'center', alignItems: 'center', backgroundColor: don.type === 'nourriture' ? '#FFF8E8' : '#EAF5EE' }}>
           {don.photos && don.photos[0]
             ? <Image source={{ uri: don.photos[0] }} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
-            : <Text style={{ fontSize: 32 }}>{don.type === 'nourriture' ? '🍱' : '📦'}</Text>
+            : <Icone nom={don.type === 'nourriture' ? 'repas' : 'objet'} size={32} />
           }
         </View>
         <View style={{ padding: 12 }}>
@@ -67,13 +68,13 @@ export default function MesDonsScreen({ navigation }) {
               <Text style={{ fontSize: 10, color: theme.txt2, marginBottom: 10 }}>{don.quantite_dispo}/{don.quantite_total} disponibles</Text>
               <View style={{ flexDirection: 'row', gap: 8 }}>
                 <TouchableOpacity style={{ flex: 1, backgroundColor: theme.card2, borderRadius: 9, padding: 9, alignItems: 'center', borderWidth: 1, borderColor: theme.bd }}>
-                  <Text style={{ fontSize: 12, fontWeight: '700', color: theme.or }}>✏️ Modifier</Text>
+                  <Text style={{ fontSize: 12, fontWeight: '700', color: theme.or }}>Modifier</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   style={{ flex: 1, backgroundColor: '#3A1A1A', borderRadius: 9, padding: 9, alignItems: 'center', borderWidth: 1, borderColor: '#FF6B6B' }}
                   onPress={() => handleSupprimer(don.id)}
                 >
-                  <Text style={{ fontSize: 12, fontWeight: '700', color: '#FF6B6B' }}>🗑️ Supprimer</Text>
+                  <Text style={{ fontSize: 12, fontWeight: '700', color: '#FF6B6B' }}>Supprimer</Text>
                 </TouchableOpacity>
               </View>
             </>
@@ -82,7 +83,7 @@ export default function MesDonsScreen({ navigation }) {
           {don.statut === 'cloture' && (
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
               <View style={{ backgroundColor: theme.grl, paddingHorizontal: 10, paddingVertical: 5, borderRadius: 20 }}>
-                <Text style={{ fontSize: 11, fontWeight: '700', color: theme.gr }}>✅ Don complété</Text>
+                <Text style={{ fontSize: 11, fontWeight: '700', color: theme.gr }}>Don complété</Text>
               </View>
             </View>
           )}
@@ -97,7 +98,7 @@ export default function MesDonsScreen({ navigation }) {
         <TouchableOpacity onPress={() => navigation.goBack()} style={{ marginBottom: 12 }}>
           <Text style={{ fontSize: 13, color: theme.txt2, fontWeight: '600' }}>← Retour</Text>
         </TouchableOpacity>
-        <Text style={{ fontSize: 22, fontWeight: '800', color: theme.txt }}>🎁 Mes dons publiés</Text>
+        <Text style={{ fontSize: 22, fontWeight: '800', color: theme.txt }}>Mes dons publiés</Text>
         <Text style={{ fontSize: 12, color: theme.txt2, marginTop: 2 }}>{actifs.length} actifs · {clotures.length} complétés</Text>
       </View>
 

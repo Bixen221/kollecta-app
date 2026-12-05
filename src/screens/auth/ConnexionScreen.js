@@ -7,6 +7,7 @@ import SelecteurPays from '../../components/SelecteurPays';
 import { PAYS, paysParDefaut } from '../../data/pays';
 import GoogleAuthButton from './GoogleAuthButton';
 import Logo from '../../components/Logo';
+import Icone from '../../components/Icone';
 
 export default function ConnexionScreen({ navigation }) {
   const { connexion } = useAuth();
@@ -79,7 +80,7 @@ export default function ConnexionScreen({ navigation }) {
             secureTextEntry={!showPass}
           />
           <TouchableOpacity onPress={() => setShowPass(!showPass)}>
-            <Text style={{ color: theme.txt3, fontSize: 18 }}>{showPass ? '🙈' : '👁'}</Text>
+            <Icone nom={showPass ? 'oeilBarre' : 'oeil'} size={18} color={theme.txt3} />
           </TouchableOpacity>
         </View>
       </View>
