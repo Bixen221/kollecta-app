@@ -164,18 +164,18 @@ export default function DetailEnchereScreen({ route, navigation }) {
             {enchere?.numero ? <Text style={{ fontSize: 12, color: theme.txt3 }}>Réf. {String(enchere.numero).padStart(5, '0')}</Text> : null}
           </View>
 
-          {/* DESCRIPTION */}
+          {/* PHOTO */}
+          <View style={{ height: 280, borderRadius: 18, overflow: 'hidden', marginBottom: 14 }}>
+            <ImageViewer photos={photos} style={{ width: '100%', height: '100%', backgroundColor: theme.card2 }} defaultEmoji='objet' />
+          </View>
+
+          {/* DESCRIPTION (sous la photo) */}
           {enchere?.description ? (
             <View style={{ marginBottom: 16 }}>
               <Text style={{ fontSize: 16, fontWeight: '800', color: theme.txt, marginBottom: 6 }}>Description</Text>
               <Text style={{ fontSize: 14, color: theme.txt2, lineHeight: 21 }}>{enchere.description}</Text>
             </View>
           ) : null}
-
-          {/* PHOTO */}
-          <View style={{ height: 280, borderRadius: 18, overflow: 'hidden', marginBottom: 14 }}>
-            <ImageViewer photos={photos} style={{ width: '100%', height: '100%', backgroundColor: theme.card2 }} defaultEmoji='objet' />
-          </View>
 
           {/* CARTE : PRIX, CHRONO, OFFRES */}
           <Animated.View style={[carte, { transform: [{ scale: pulseAnim }] }]}>
