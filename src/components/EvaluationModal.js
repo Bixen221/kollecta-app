@@ -80,13 +80,13 @@ export default function EvaluationModal({ visible, onClose, evalueId, evalueNom,
               <Text style={{ fontSize: 14, fontWeight: '700', color: theme.txt2 }}>Plus tard</Text>
             </TouchableOpacity>
             <TouchableOpacity
-              style={{ flex: 2, backgroundColor: theme.or, borderRadius: 12, padding: 14, alignItems: 'center', opacity: note === 0 ? 0.5 : 1 }}
+              style={{ flex: 2, backgroundColor: theme.action, borderRadius: 12, padding: 14, alignItems: 'center', opacity: note === 0 ? 0.5 : 1 }}
               onPress={handleEnvoyer}
               disabled={loading || note === 0}
             >
               {loading
-                ? <ActivityIndicator color="#0E0A08" />
-                : <Text style={{ fontSize: 14, fontWeight: '700', color: '#0E0A08' }}>Envoyer</Text>
+                ? <ActivityIndicator color="#FFFFFF" />
+                : <Text style={{ fontSize: 14, fontWeight: '700', color: '#FFFFFF' }}>Envoyer</Text>
               }
             </TouchableOpacity>
           </View>

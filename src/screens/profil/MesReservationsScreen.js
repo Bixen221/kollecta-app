@@ -111,7 +111,7 @@ export default function MesReservationsScreen({ navigation }) {
               </Text>
               <View style={{ flexDirection: 'row', gap: 8 }}>
                 <TouchableOpacity
-                  style={{ flex: 1, backgroundColor: theme.gr, borderRadius: 8, padding: 8, alignItems: 'center' }}
+                  style={{ flex: 1, backgroundColor: theme.action, borderRadius: 8, padding: 8, alignItems: 'center' }}
                   onPress={() => handleConfirmer(resa)}
                 >
                   <Text style={{ fontSize: 12, fontWeight: '700', color: 'white' }}>✓ Oui, reçu</Text>

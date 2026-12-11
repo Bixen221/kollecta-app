@@ -125,7 +125,7 @@ export default function DetailDonScreen({ route, navigation }) {
     if (estProprio)  return { label: 'Votre annonce',   disabled: true,  bg: theme.txt3 };
     if (dejaReserve) return { label: '✓ Demande envoyée', disabled: true,  bg: theme.gr };
     if (plusDispo)   return { label: 'Plus disponible', disabled: true,  bg: theme.txt3 };
-    return { label: 'Réserver ce don', disabled: false, bg: theme.bord };
+    return { label: 'Réserver ce don', disabled: false, bg: theme.action };
   };
 
   const bouton = getBoutonEtat();
@@ -286,7 +286,7 @@ export default function DetailDonScreen({ route, navigation }) {
                           <Text style={{ fontSize: 11, fontWeight: '700', color: theme.txt }}>Message</Text>
                         </TouchableOpacity>
                         <TouchableOpacity
-                          style={{ flex: 1, borderRadius: 8, padding: 8, alignItems: 'center', backgroundColor: theme.bord, opacity: choixEnCours === c.id ? 0.6 : 1 }}
+                          style={{ flex: 1, borderRadius: 8, padding: 8, alignItems: 'center', backgroundColor: theme.action, opacity: choixEnCours === c.id ? 0.6 : 1 }}
                           onPress={() => handleChoisir(c.id)}
                           disabled={choixEnCours === c.id || don.quantite_dispo <= 0}
                         >
@@ -375,7 +375,7 @@ export default function DetailDonScreen({ route, navigation }) {
                 <Text style={{ fontSize: 14, fontWeight: '700', color: theme.txt2 }}>Annuler</Text>
               </TouchableOpacity>
               <TouchableOpacity
-                style={{ flex: 2, backgroundColor: theme.bord, borderRadius: 12, padding: 14, alignItems: 'center' }}
+                style={{ flex: 2, backgroundColor: theme.action, borderRadius: 12, padding: 14, alignItems: 'center' }}
                 onPress={handleReserver}
                 disabled={reserving}
               >

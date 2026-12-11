@@ -82,7 +82,7 @@ export default function EncheresScreen({ navigation }) {
             <Text style={{ fontSize: 18, fontWeight: '800', color: theme.bord }}>{e.offre_actuelle?.toLocaleString()} FCFA</Text>
             <Text style={{ fontSize: 10, color: theme.txt2 }}>{e.nb_offres} offres</Text>
           </View>
-          <View style={{ backgroundColor: e.statut === 'en_cours' ? theme.bord : theme.txt3, borderRadius: 10, paddingHorizontal: 16, paddingVertical: 9 }}>
+          <View style={{ backgroundColor: e.statut === 'en_cours' ? theme.action : theme.txt3, borderRadius: 10, paddingHorizontal: 16, paddingVertical: 9 }}>
             <Text style={{ fontSize: 12, fontWeight: '700', color: 'white' }}>
               {e.statut === 'en_cours' ? 'Faire une offre →' : 'Voir'}
             </Text>

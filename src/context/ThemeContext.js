@@ -19,6 +19,8 @@ bordl:    'rgba(224,90,106,0.2)',
   gr:       '#2D7A4F',
   grl:      'rgba(45,122,79,0.2)',
   nav:      '#0E0A08',
+  action:   '#0C68F6',   // boutons d'action
+  actionH:  '#3629E6',   // bouton appuyé
   isDark:   true,
 };
 
@@ -39,6 +41,8 @@ export const LIGHT = {
   gr:       '#2D7A4F',
   grl:      '#E8F5EE',
   nav:      '#FFFFFF',
+  action:   '#0C68F6',   // boutons d'action
+  actionH:  '#3629E6',   // bouton appuyé
   isDark:   false,
 };
 

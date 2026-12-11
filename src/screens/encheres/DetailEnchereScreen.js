@@ -259,7 +259,7 @@ export default function DetailEnchereScreen({ route, navigation }) {
         <View style={{ padding: 16, paddingBottom: 32, backgroundColor: theme.bg, borderTopWidth: 1, borderTopColor: theme.bd }}>
           <Text style={{ fontSize: 14, fontWeight: '700', color: theme.or, textAlign: 'center', marginBottom: 10 }}>Félicitations, tu as remporté cette vente !</Text>
           <TouchableOpacity
-            style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: theme.gr, borderRadius: 14, padding: 16 }}
+            style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: theme.action, borderRadius: 14, padding: 16 }}
             onPress={handleContacter}
           >
             <Icone nom="message" size={18} color="white" />
@@ -276,7 +276,7 @@ export default function DetailEnchereScreen({ route, navigation }) {
             <Text style={{ fontSize: 17, fontWeight: '800', color: theme.bord }} numberOfLines={1}>{fcfa(prix)}</Text>
           </View>
           <TouchableOpacity
-            style={{ flex: 1.3, backgroundColor: theme.bord, borderRadius: 14, paddingVertical: 15, alignItems: 'center' }}
+            style={{ flex: 1.3, backgroundColor: theme.action, borderRadius: 14, paddingVertical: 15, alignItems: 'center' }}
             onPress={() => { setMontant(String(prix + 1000)); setShowModal(true); }}
           >
             <Text style={{ fontSize: 16, fontWeight: '800', color: 'white' }}>Faire une offre</Text>
@@ -317,7 +317,7 @@ export default function DetailEnchereScreen({ route, navigation }) {
               <TouchableOpacity style={{ flex: 1, backgroundColor: theme.card2, borderRadius: 12, padding: 14, alignItems: 'center' }} onPress={() => setShowModal(false)}>
                 <Text style={{ fontSize: 14, fontWeight: '700', color: theme.txt2 }}>Annuler</Text>
               </TouchableOpacity>
-              <TouchableOpacity style={{ flex: 2, backgroundColor: theme.bord, borderRadius: 12, padding: 14, alignItems: 'center' }} onPress={handlePlacerOffre} disabled={placing}>
+              <TouchableOpacity style={{ flex: 2, backgroundColor: theme.action, borderRadius: 12, padding: 14, alignItems: 'center' }} onPress={handlePlacerOffre} disabled={placing}>
                 {placing ? <ActivityIndicator color="white" /> : <Text style={{ fontSize: 14, fontWeight: '700', color: 'white' }}>Faire une offre</Text>}
               </TouchableOpacity>
             </View>

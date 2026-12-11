@@ -99,7 +99,7 @@ export default function DonsScreen({ navigation }) {
               </TouchableOpacity>
             ) : (
               <TouchableOpacity
-                style={{ backgroundColor: don.quantite_dispo <= 0 ? '#3A3030' : theme.bord, borderRadius: 8, paddingHorizontal: 14, paddingVertical: 7 }}
+                style={{ backgroundColor: don.quantite_dispo <= 0 ? '#3A3030' : theme.action, borderRadius: 8, paddingHorizontal: 14, paddingVertical: 7 }}
                 onPress={() => navigation.navigate('DetailDon', { donId: don.id })}
                 disabled={don.quantite_dispo <= 0}
               >
@@ -147,7 +147,7 @@ export default function DonsScreen({ navigation }) {
             </TouchableOpacity>
           ) : (
             <TouchableOpacity
-              style={{ backgroundColor: don.quantite_dispo <= 0 ? '#3A3030' : theme.bord, borderRadius: 7, paddingVertical: 6, alignItems: 'center' }}
+              style={{ backgroundColor: don.quantite_dispo <= 0 ? '#3A3030' : theme.action, borderRadius: 7, paddingVertical: 6, alignItems: 'center' }}
               onPress={() => navigation.navigate('DetailDon', { donId: don.id })}
               disabled={don.quantite_dispo <= 0}
             >

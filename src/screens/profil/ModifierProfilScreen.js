@@ -158,13 +158,13 @@ export default function ModifierProfilScreen({ navigation }) {
           </View>
 
           <TouchableOpacity
-            style={{ backgroundColor: theme.or, borderRadius: 14, padding: 16, alignItems: 'center', marginTop: 8, opacity: (loading || uploadingPhoto) ? 0.7 : 1 }}
+            style={{ backgroundColor: theme.action, borderRadius: 14, padding: 16, alignItems: 'center', marginTop: 8, opacity: (loading || uploadingPhoto) ? 0.7 : 1 }}
             onPress={handleSauvegarder}
             disabled={loading || uploadingPhoto}
           >
             {(loading || uploadingPhoto)
-              ? <ActivityIndicator color={theme.dark} />
-              : <Text style={{ fontSize: 16, fontWeight: '800', color: '#0E0A08' }}>Sauvegarder ✓</Text>
+              ? <ActivityIndicator color="#FFFFFF" />
+              : <Text style={{ fontSize: 16, fontWeight: '800', color: '#FFFFFF' }}>Sauvegarder</Text>
             }
           </TouchableOpacity>
 

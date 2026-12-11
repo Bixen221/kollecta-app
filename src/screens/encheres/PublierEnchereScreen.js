@@ -284,7 +284,7 @@ export default function PublierEnchereScreen({ navigation }) {
           )}
 
           <TouchableOpacity style={[styles.btnPublier, loading && { opacity: 0.7 }]} onPress={handlePublier} disabled={loading}>
-            {loading ? <ActivityIndicator color={theme.isDark ? '#0E0A08' : '#FFFFFF'} /> : <Text style={styles.btnPublierTxt}>Mettre en vente</Text>}
+            {loading ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.btnPublierTxt}>Mettre en vente</Text>}
           </TouchableOpacity>
 
           <TouchableOpacity style={{ alignItems: 'center', padding: 12, marginTop: 8 }} onPress={reinitialiser}>
@@ -341,6 +341,6 @@ const getStyles = (theme) => StyleSheet.create({
   recapRow:      { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 8 },
   recapLabel:    { fontSize: 12, color: theme.txt2 },
   recapVal:      { fontSize: 12, color: theme.txt, fontWeight: '600', maxWidth: '60%', textAlign: 'right' },
-  btnPublier:    { backgroundColor: theme.or, borderRadius: 14, padding: 16, alignItems: 'center', marginTop: 8 },
-  btnPublierTxt: { fontSize: 16, fontWeight: '800', color: theme.isDark ? '#0E0A08' : '#FFFFFF' },
+  btnPublier:    { backgroundColor: theme.action, borderRadius: 14, padding: 16, alignItems: 'center', marginTop: 8 },
+  btnPublierTxt: { fontSize: 16, fontWeight: '800', color: '#FFFFFF' },
 });

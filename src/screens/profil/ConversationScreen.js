@@ -128,7 +128,7 @@ export default function ConversationScreen({ route, navigation }) {
           multiline
         />
         <TouchableOpacity
-          style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: theme.bord, justifyContent: 'center', alignItems: 'center', opacity: (!texte.trim() || envoi) ? 0.5 : 1 }}
+          style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: theme.action, justifyContent: 'center', alignItems: 'center', opacity: (!texte.trim() || envoi) ? 0.5 : 1 }}
           onPress={envoyer}
           disabled={!texte.trim() || envoi}
         >

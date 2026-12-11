@@ -148,7 +148,7 @@ export default function AccueilScreen({ navigation }) {
                   <Text style={[s.cardTitre, { color: theme.txt }]} numberOfLines={1}>{don.titre}</Text>
                   <Text style={[s.cardSous, { color: theme.txt2 }]}>{don.quartier}</Text>
                   <TouchableOpacity
-                    style={[s.btnReserver, { backgroundColor: reserve ? theme.gr : theme.bord }]}
+                    style={[s.btnReserver, { backgroundColor: reserve ? theme.gr : theme.action }]}
                     onPress={() => navigation.navigate('DetailDon', { donId: don.id })}
                   >
                     <Text style={s.btnReserverTxt}>{reserve ? '✓ Réservé' : 'Réserver'}</Text>

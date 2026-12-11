@@ -189,7 +189,7 @@ const getStyles = (theme) => StyleSheet.create({
   label:       { fontSize: 11, fontWeight: '700', color: theme.txt2, textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 6 },
   inputRow:    { flexDirection: 'row', alignItems: 'center', backgroundColor: theme.inp, borderWidth: 1, borderColor: theme.bd, borderRadius: 11, paddingHorizontal: 14, paddingVertical: 12 },
   input:       { fontSize: 14, color: theme.txt, backgroundColor: theme.inp, borderWidth: 1, borderColor: theme.bd, borderRadius: 11, paddingHorizontal: 14, paddingVertical: 12 },
-  btnPrimary:  { backgroundColor: theme.bord, borderRadius: 12, padding: 15, alignItems: 'center', marginTop: 8 },
+  btnPrimary:  { backgroundColor: theme.action, borderRadius: 12, padding: 15, alignItems: 'center', marginTop: 8 },
   btnTxt:      { fontSize: 15, fontWeight: '700', color: 'white' },
   btnSecondaire: { borderRadius: 12, padding: 15, alignItems: 'center', borderWidth: 1, borderColor: theme.bd, marginTop: 8 },
   btnSecondaireTxt: { fontSize: 14, fontWeight: '700', color: theme.txt2 },

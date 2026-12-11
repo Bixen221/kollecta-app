@@ -238,7 +238,7 @@ export default function PublierDonScreen({ navigation }) {
           </View>
 
           <TouchableOpacity style={[styles.btnPublier, loading && { opacity: 0.7 }]} onPress={handlePublier} disabled={loading}>
-            {loading ? <ActivityIndicator color={theme.isDark ? '#0E0A08' : '#FFFFFF'} /> : <Text style={styles.btnPublierTxt}>Publier le don ✓</Text>}
+            {loading ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.btnPublierTxt}>Publier le don</Text>}
           </TouchableOpacity>
 
           <TouchableOpacity style={{ alignItems: 'center', padding: 12, marginTop: 8 }} onPress={reinitialiser}>
@@ -288,6 +288,6 @@ const getStyles = (theme) => StyleSheet.create({
   urgentBtn:     { backgroundColor: theme.inp, borderWidth: 1, borderColor: theme.bd, borderRadius: 10, padding: 12, alignItems: 'center' },
   urgentBtnAct:  { backgroundColor: theme.bordl, borderColor: theme.bord },
   urgentTxt:     { fontSize: 13, color: theme.txt2, fontWeight: '600' },
-  btnPublier:    { backgroundColor: theme.or, borderRadius: 14, padding: 16, alignItems: 'center', marginTop: 8 },
-  btnPublierTxt: { fontSize: 16, fontWeight: '800', color: theme.isDark ? '#0E0A08' : '#FFFFFF' },
+  btnPublier:    { backgroundColor: theme.action, borderRadius: 14, padding: 16, alignItems: 'center', marginTop: 8 },
+  btnPublierTxt: { fontSize: 16, fontWeight: '800', color: '#FFFFFF' },
 });
