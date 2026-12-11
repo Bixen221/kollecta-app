@@ -23,7 +23,7 @@ bordl:    'rgba(224,90,106,0.2)',
 };
 
 export const LIGHT = {
-  bg:       '#F5F0E8',
+  bg:       '#FFFFFF',
   card:     '#FFFFFF',
   card2:    '#FAF6EF',
   hdr:      '#FFFFFF',
