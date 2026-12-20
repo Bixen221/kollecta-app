@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, ScrollView, Alert, Switch, Image } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, ScrollView, Alert, Switch, Image, Linking } from 'react-native';
 import { useAuth } from '../../context/AuthContext';
 import { useNotifications } from '../../context/NotificationsContext';
 import { useMessages } from '../../context/MessagesContext';
@@ -7,6 +7,7 @@ import { useTheme } from '../../context/ThemeContext';
 import Logo from '../../components/Logo';
 import Icone from '../../components/Icone';
 import { useParametres } from '../../context/ParametresContext';
+import { CONTACT } from '../../config/contact';
 
 export default function ProfilScreen({ navigation }) {
   const { user, deconnexion } = useAuth();
@@ -134,6 +135,15 @@ export default function ProfilScreen({ navigation }) {
       </View>
 
       <MenuItem ico="reglages" titre="Paramètres" sous="Notifications, confidentialité" onPress={() => navigation.navigate('Parametres')} />
+
+      {/* CONTACT */}
+      <View style={{ paddingHorizontal: 16, paddingVertical: 8, backgroundColor: theme.bg, marginTop: 8 }}>
+        <Text style={{ fontSize: 10, fontWeight: '700', color: theme.txt3, letterSpacing: 0.5 }}>NOUS CONTACTER</Text>
+      </View>
+      <MenuItem ico="whatsapp" titre="WhatsApp" sous={CONTACT.whatsapp}
+        onPress={() => Linking.openURL(CONTACT.lienWhatsapp).catch(() => Alert.alert('Erreur', "Impossible d'ouvrir WhatsApp"))} />
+      <MenuItem ico="email" titre="E-mail" sous={CONTACT.email}
+        onPress={() => Linking.openURL(`mailto:${CONTACT.email}`).catch(() => Alert.alert('Erreur', "Impossible d'ouvrir la messagerie"))} />
 
       {/* DECONNEXION */}
       <View style={{ padding: 16, marginTop: 8 }}>

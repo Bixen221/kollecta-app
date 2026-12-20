@@ -13,7 +13,7 @@ const NOMS = {
   cadenas: 'lock-closed-outline', bouclier: 'shield-checkmark-outline', document: 'document-text-outline',
   corbeille: 'trash-outline', crayon: 'create-outline', reglages: 'settings-outline', lieu: 'location-outline',
   direct: 'radio-button-on', offres: 'people-outline', image: 'image-outline', lien: 'link-outline',
-  eclair: 'flash-outline', outils: 'construct-outline',
+  eclair: 'flash-outline', outils: 'construct-outline', whatsapp: 'logo-whatsapp', email: 'mail-outline',
 };
 
 export default function Icone({ nom, size = 18, color, style }) {
