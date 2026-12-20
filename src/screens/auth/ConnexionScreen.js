@@ -1,10 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert, ActivityIndicator, KeyboardAvoidingView, Platform } from 'react-native';
-import * as Localization from 'expo-localization';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import SelecteurPays from '../../components/SelecteurPays';
-import { PAYS, paysParDefaut } from '../../data/pays';
+import { paysParDefaut } from '../../data/pays';
 import GoogleAuthButton from './GoogleAuthButton';
 import Logo from '../../components/Logo';
 import Icone from '../../components/Icone';
@@ -19,13 +18,6 @@ export default function ConnexionScreen({ navigation }) {
   const [loading,   setLoading]   = useState(false);
   const [showPass,  setShowPass]  = useState(false);
 
-  useEffect(() => {
-    try {
-      const codePays = Localization.getLocales()[0]?.regionCode;
-      const trouve = PAYS.find(p => p.code === codePays);
-      if (trouve) setPays(trouve);
-    } catch (e) {}
-  }, []);
 
   const handleNumeroChange = (val) => {
     const chiffres = val.replace(/\D/g, '').slice(0, pays.longueur);
