@@ -31,6 +31,7 @@ const FORM_INITIAL = {
   quartier:    '',
   ville:       'Dakar',
   prix_depart: '',
+  prix_immediat: '',
   duree:       24,
   photos:      [],
 };
@@ -92,6 +93,9 @@ export default function PublierEnchereScreen({ navigation }) {
     if (!form.prix_depart)        return Alert.alert('Erreur', 'Le prix de départ est obligatoire.');
     if (!form.quartier.trim())    return Alert.alert('Erreur', 'Le quartier est obligatoire.');
     if (parseInt(form.prix_depart) <= 0) return Alert.alert('Erreur', 'Le prix doit être supérieur à 0.');
+    if (form.prix_immediat && parseInt(form.prix_immediat) <= parseInt(form.prix_depart)) {
+      return Alert.alert('Erreur', "Le prix d'achat immédiat doit être plus élevé que le prix de départ.");
+    }
 
     setLoading(true);
     try {
@@ -106,6 +110,7 @@ export default function PublierEnchereScreen({ navigation }) {
         quartier:    form.quartier.trim(),
         ville:       form.ville.trim(),
         prix_depart: parseInt(form.prix_depart),
+        prix_immediat: form.prix_immediat ? parseInt(form.prix_immediat) : null,
         debut_le:    debut.toISOString(),
         fin_le:      fin.toISOString(),
       });
@@ -228,6 +233,20 @@ export default function PublierEnchereScreen({ navigation }) {
               <Text style={styles.prixSuffix}>FCFA</Text>
             </View>
             <Text style={styles.prixHint}>Les acheteurs devront proposer un montant supérieur</Text>
+
+            <Text style={[styles.sectionTitre, { marginTop: 18 }]}>Prix d'achat immédiat (facultatif)</Text>
+            <View style={styles.prixWrap}>
+              <TextInput
+                style={styles.prixInput}
+                placeholder="Ex. 50000"
+                placeholderTextColor={theme.txt3}
+                value={form.prix_immediat}
+                onChangeText={v => update('prix_immediat', v.replace(/[^0-9]/g, ''))}
+                keyboardType="number-pad"
+              />
+              <Text style={styles.prixSuffix}>FCFA</Text>
+            </View>
+            <Text style={styles.prixHint}>Le prix minimum que tu souhaites. Un acheteur peut acheter tout de suite à ce prix, ou te faire une offre plus basse que tu acceptes ou non.</Text>
           </View>
 
           {/* DURÉE */}

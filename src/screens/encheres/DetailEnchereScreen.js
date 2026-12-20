@@ -11,6 +11,8 @@ import { useTheme } from '../../context/ThemeContext';
 import * as SecureStore from 'expo-secure-store';
 import ImageViewer from '../../components/ImageViewer';
 import Icone from '../../components/Icone';
+import PaiementVente from '../../components/PaiementVente';
+import OffreDirecte, { OffresRecues, pasPour } from '../../components/OffreDirecte';
 
 const API_URL = 'https://kollecta-backend.onrender.com';
 
@@ -84,6 +86,7 @@ export default function DetailEnchereScreen({ route, navigation }) {
         setOffres(prev => [{ ...data, nom: data.offreur.nom, prenom: data.offreur.prenom }, ...prev]);
         animerPulse();
       });
+      socket.on('vente_terminee', () => charger());
       socket.on('erreur_offre', (data) => { Alert.alert('Erreur', data.message); setPlacing(false); });
       socketRef.current = socket;
     } catch (err) { console.error('Socket error:', err); }
@@ -210,9 +213,19 @@ export default function DetailEnchereScreen({ route, navigation }) {
               </View>
             </View>
             {estEnCours && !estTerminee && dateFin ? <Text style={{ fontSize: 12, color: theme.txt3, marginTop: 8 }}>Fin le {dateFin}</Text> : null}
-            {estVendeur && (
+            {estEnCours && !estTerminee && enchere?.prix_immediat && prix < enchere.prix_immediat ? (
+              <Text style={{ fontSize: 14, fontWeight: '700', color: theme.txt, marginTop: 6 }}>Achat immédiat : {fcfa(enchere.prix_immediat)}</Text>
+            ) : null}
+            {estVendeur && !estTerminee && (
               <Text style={{ fontSize: 13, color: theme.txt2, marginTop: 12, textAlign: 'center' }}>C'est ta vente : tu verras les offres arriver ici.</Text>
             )}
+            {estVendeur && estEnCours && !estTerminee && enchere?.prix_immediat ? <OffresRecues enchereId={enchereId} onVendu={charger} /> : null}
+            {!estVendeur && estEnCours && !estTerminee && user ? (
+              <OffreDirecte enchereId={enchereId} prixImmediat={enchere?.prix_immediat} offreActuelle={prix} onAchat={charger} />
+            ) : null}
+            {estTerminee && nbOffres > 0 && user ? (
+              <PaiementVente enchereId={enchereId} role={estVendeur ? 'vendeur' : 'acheteur'} montant={prix} gagnant={estGagnant} />
+            ) : null}
           </Animated.View>
 
           {/* VENDEUR */}
@@ -257,7 +270,6 @@ export default function DetailEnchereScreen({ route, navigation }) {
       {/* BARRE DU BAS : gagnant */}
       {!estVendeur && estTerminee && estGagnant && (
         <View style={{ padding: 16, paddingBottom: 32, backgroundColor: theme.bg, borderTopWidth: 1, borderTopColor: theme.bd }}>
-          <Text style={{ fontSize: 14, fontWeight: '700', color: theme.or, textAlign: 'center', marginBottom: 10 }}>Félicitations, tu as remporté cette vente !</Text>
           <TouchableOpacity
             style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: theme.action, borderRadius: 14, padding: 16 }}
             onPress={handleContacter}
@@ -277,7 +289,7 @@ export default function DetailEnchereScreen({ route, navigation }) {
           </View>
           <TouchableOpacity
             style={{ flex: 1.3, backgroundColor: theme.action, borderRadius: 14, paddingVertical: 15, alignItems: 'center' }}
-            onPress={() => { setMontant(String(prix + 1000)); setShowModal(true); }}
+            onPress={() => { setMontant(String(prix + pasPour(prix))); setShowModal(true); }}
           >
             <Text style={{ fontSize: 16, fontWeight: '800', color: 'white' }}>Faire une offre</Text>
           </TouchableOpacity>
@@ -307,18 +319,19 @@ export default function DetailEnchereScreen({ route, navigation }) {
               <Text style={{ fontSize: 14, color: theme.txt2, fontWeight: '600' }}>FCFA</Text>
             </View>
             <View style={{ flexDirection: 'row', gap: 8, marginBottom: 16 }}>
-              {[1000, 5000, 10000].map((pas) => (
+              {[1, 2, 5].map((n) => pasPour(prix) * n).map((pas) => (
                 <TouchableOpacity key={pas} onPress={() => ajouter(pas)} style={{ backgroundColor: theme.card2, borderRadius: 20, paddingHorizontal: 14, paddingVertical: 8 }}>
                   <Text style={{ fontSize: 13, fontWeight: '700', color: theme.txt }}>+ {pas.toLocaleString('fr-FR')}</Text>
                 </TouchableOpacity>
               ))}
             </View>
+            <Text style={{ fontSize: 12, color: theme.txt2, marginBottom: 12, lineHeight: 18 }}>Ton offre t'engage à acheter si tu gagnes. Tu ne paies qu'à la fin de la vente, et ton argent reste bloqué jusqu'à la remise de l'objet.</Text>
             <View style={{ flexDirection: 'row', gap: 10 }}>
               <TouchableOpacity style={{ flex: 1, backgroundColor: theme.card2, borderRadius: 12, padding: 14, alignItems: 'center' }} onPress={() => setShowModal(false)}>
                 <Text style={{ fontSize: 14, fontWeight: '700', color: theme.txt2 }}>Annuler</Text>
               </TouchableOpacity>
               <TouchableOpacity style={{ flex: 2, backgroundColor: theme.action, borderRadius: 12, padding: 14, alignItems: 'center' }} onPress={handlePlacerOffre} disabled={placing}>
-                {placing ? <ActivityIndicator color="white" /> : <Text style={{ fontSize: 14, fontWeight: '700', color: 'white' }}>Faire une offre</Text>}
+                {placing ? <ActivityIndicator color="white" /> : <Text style={{ fontSize: 14, fontWeight: '700', color: 'white' }}>{parseInt(montant) ? `Offrir ${fcfa(parseInt(montant))}` : 'Faire une offre'}</Text>}
               </TouchableOpacity>
             </View>
           </View>
