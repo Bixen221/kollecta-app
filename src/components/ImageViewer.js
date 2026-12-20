@@ -7,14 +7,16 @@ import Icone from './Icone';
 
 const { width, height } = Dimensions.get('window');
 
-export default function ImageViewer({ photos, style, defaultEmoji = 'objet' }) {
+export default function ImageViewer({ photos, style, defaultEmoji = 'objet', imageDefaut }) {
   const [modalVisible,  setModalVisible]  = useState(false);
   const [indexActuel,   setIndexActuel]   = useState(0);
 
   if (!photos || photos.length === 0) {
     return (
       <View style={[{ justifyContent: 'center', alignItems: 'center' }, style]}>
-        <Icone nom={defaultEmoji} size={60} />
+        {imageDefaut
+          ? <Image source={imageDefaut} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
+          : <Icone nom={defaultEmoji} size={60} />}
       </View>
     );
   }

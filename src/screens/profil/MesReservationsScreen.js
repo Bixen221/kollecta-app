@@ -5,6 +5,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { useReservations } from '../../context/ReservationsContext';
 import EvaluationModal from '../../components/EvaluationModal';
 import Icone from '../../components/Icone';
+import { imageParDefaut } from '../../config/illustrations';
 
 export default function MesReservationsScreen({ navigation }) {
   const { theme }  = useTheme();
@@ -88,7 +89,7 @@ export default function MesReservationsScreen({ navigation }) {
         <View style={{ height: 100, justifyContent: 'center', alignItems: 'center', backgroundColor: theme.card2 }}>
           {resa.photos && resa.photos[0]
             ? <Image source={{ uri: resa.photos[0] }} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
-            : <Icone nom={resa.type === 'nourriture' ? 'repas' : 'objet'} size={32} />
+            : <Image source={imageParDefaut(resa.type)} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
           }
         </View>
         <View style={{ padding: 12 }}>

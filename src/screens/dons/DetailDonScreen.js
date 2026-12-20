@@ -8,6 +8,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import ImageViewer from '../../components/ImageViewer';
 import Icone from '../../components/Icone';
+import { imageParDefaut } from '../../config/illustrations';
 
 export default function DetailDonScreen({ route, navigation }) {
   const { donId } = route.params;
@@ -139,6 +140,7 @@ export default function DetailDonScreen({ route, navigation }) {
             photos={photos}
             style={{ width: '100%', height: '100%', backgroundColor: don?.type === 'nourriture' ? '#FFF8E8' : '#EAF5EE' }}
             defaultEmoji={don?.type === 'nourriture' ? '' : ''}
+            imageDefaut={imageParDefaut(don?.type)}
           />
           <TouchableOpacity
             style={{ position: 'absolute', top: 50, left: 16, backgroundColor: 'rgba(0,0,0,0.4)', paddingHorizontal: 14, paddingVertical: 7, borderRadius: 20 }}

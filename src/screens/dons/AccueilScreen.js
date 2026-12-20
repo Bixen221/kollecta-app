@@ -9,6 +9,7 @@ import { useMessages } from '../../context/MessagesContext';
 import Logo from '../../components/Logo';
 import Icone from '../../components/Icone';
 import { useParametres } from '../../context/ParametresContext';
+import { imageParDefaut, ILLUSTRATIONS_ACCUEIL } from '../../config/illustrations';
 
 export default function AccueilScreen({ navigation }) {
   const { user }                          = useAuth();
@@ -111,6 +112,13 @@ export default function AccueilScreen({ navigation }) {
           </View>
           <Text style={[s.heroTitre, { color: theme.txt }]}>Donne ce qui dort chez toi.{'\n'}Prends ce dont tu as besoin.</Text>
           <Text style={[s.heroSous, { color: theme.txt2 }]}>{ventesActives ? 'Dons gratuits et ventes entre voisins, partout au Sénégal' : 'Dons gratuits entre voisins, partout au Sénégal'}</Text>
+          <View style={s.heroImages}>
+            {ILLUSTRATIONS_ACCUEIL.map((img) => (
+              <TouchableOpacity key={img.alt} onPress={() => navigation.navigate('Dons')} accessibilityLabel={img.alt} style={[s.heroRond, { borderColor: theme.card }]}>
+                <Image source={img.source} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
+              </TouchableOpacity>
+            ))}
+          </View>
         </View>
       )}
 
@@ -137,7 +145,7 @@ export default function AccueilScreen({ navigation }) {
                 <View style={[s.cardImg, { backgroundColor: don.type === 'nourriture' ? '#FFF8E8' : '#EAF5EE' }]}>
   {don.photos && don.photos[0]
     ? <Image source={{ uri: don.photos[0] }} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
-    : <Icone nom={don.type === 'nourriture' ? 'repas' : 'objet'} size={36} />
+    : <Image source={imageParDefaut(don.type)} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
   }
                   {reserve && (
                     <View style={s.reserveTag}><Text style={s.reserveTagTxt}>✓ Réservé</Text></View>
@@ -220,6 +228,8 @@ const makeStyles = (theme) => StyleSheet.create({
   heroTagTxt:    { fontSize: 10, fontWeight: '700' },
   heroTitre:     { fontSize: 20, fontWeight: '800', lineHeight: 26, marginBottom: 6 },
   heroSous:      { fontSize: 12 },
+  heroImages:    { flexDirection: 'row', gap: 10, marginTop: 14 },
+  heroRond:      { flex: 1, aspectRatio: 1, borderRadius: 999, overflow: 'hidden', borderWidth: 3 },
   stats:         { flexDirection: 'row', marginHorizontal: 16, gap: 8, marginBottom: 16 },
   stat:          { flex: 1, borderRadius: 11, padding: 10, alignItems: 'center', borderWidth: 1 },
   statN:         { fontSize: 15, fontWeight: '800' },

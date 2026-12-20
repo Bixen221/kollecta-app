@@ -6,6 +6,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
 import Logo from '../../components/Logo';
 import Icone from '../../components/Icone';
+import { imageParDefaut } from '../../config/illustrations';
 
 const { width } = Dimensions.get('window');
 const GRID_CARD_WIDTH = (width - 16 * 2 - 10) / 2;
@@ -71,7 +72,7 @@ export default function DonsScreen({ navigation }) {
         <View style={{ height: 100, justifyContent: 'center', alignItems: 'center', backgroundColor: don.type === 'nourriture' ? '#FFF8E8' : '#EAF5EE', position: 'relative' }}>
           {don.photos && don.photos[0]
             ? <Image source={{ uri: don.photos[0] }} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
-            : <Icone nom={don.type === 'nourriture' ? 'repas' : 'objet'} size={36} />
+            : <Image source={imageParDefaut(don.type)} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
           }
           {reserve && (
             <View style={{ position: 'absolute', top: 8, right: 8, backgroundColor: 'rgba(45,122,79,0.9)', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 20 }}>
@@ -122,7 +123,7 @@ export default function DonsScreen({ navigation }) {
         <View style={{ height: 90, justifyContent: 'center', alignItems: 'center', backgroundColor: don.type === 'nourriture' ? '#FFF8E8' : '#EAF5EE', position: 'relative' }}>
           {don.photos && don.photos[0]
             ? <Image source={{ uri: don.photos[0] }} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
-            : <Icone nom={don.type === 'nourriture' ? 'repas' : 'objet'} size={30} />
+            : <Image source={imageParDefaut(don.type)} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
           }
           {reserve && (
             <View style={{ position: 'absolute', top: 6, right: 6, backgroundColor: 'rgba(45,122,79,0.9)', paddingHorizontal: 7, paddingVertical: 3, borderRadius: 20 }}>

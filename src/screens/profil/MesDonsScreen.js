@@ -3,6 +3,7 @@ import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator, RefreshCon
 import api from '../../services/api';
 import { useTheme } from '../../context/ThemeContext';
 import Icone from '../../components/Icone';
+import { imageParDefaut } from '../../config/illustrations';
 
 export default function MesDonsScreen({ navigation }) {
   const { theme }    = useTheme();
@@ -46,7 +47,7 @@ export default function MesDonsScreen({ navigation }) {
         <View style={{ height: 80, justifyContent: 'center', alignItems: 'center', backgroundColor: don.type === 'nourriture' ? '#FFF8E8' : '#EAF5EE' }}>
           {don.photos && don.photos[0]
             ? <Image source={{ uri: don.photos[0] }} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
-            : <Icone nom={don.type === 'nourriture' ? 'repas' : 'objet'} size={32} />
+            : <Image source={imageParDefaut(don.type)} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
           }
         </View>
         <View style={{ padding: 12 }}>
