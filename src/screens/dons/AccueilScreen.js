@@ -8,6 +8,7 @@ import { useNotifications } from '../../context/NotificationsContext';
 import { useMessages } from '../../context/MessagesContext';
 import Logo from '../../components/Logo';
 import Icone from '../../components/Icone';
+import { useParametres } from '../../context/ParametresContext';
 
 export default function AccueilScreen({ navigation }) {
   const { user }                          = useAuth();
@@ -17,6 +18,7 @@ export default function AccueilScreen({ navigation }) {
   const { nonLus: messagesNonLus }         = useMessages();
   const [dons,       setDons]             = useState([]);
   const [encheres,   setEncheres]         = useState([]);
+  const { ventesActives } = useParametres();
   const [loading,    setLoading]          = useState(true);
   const [refreshing, setRefreshing]       = useState(false);
   const [recherche,  setRecherche]        = useState('');
@@ -25,7 +27,7 @@ export default function AccueilScreen({ navigation }) {
     try {
       const [resDons, resEncheres] = await Promise.all([
         api.get('/dons?limite=10'),
-        api.get('/encheres?statut=en_cours&limite=10'),
+        ventesActives ? api.get('/encheres?statut=en_cours&limite=10') : { encheres: [] },
       ]);
       // Filtrer les publications du proprio
       const tousLesDons = (resDons.dons || []).filter(d => d.proprietaire_id !== user?.id);
@@ -36,7 +38,7 @@ export default function AccueilScreen({ navigation }) {
     finally { setLoading(false); setRefreshing(false); }
   };
 
-  useEffect(() => { charger(); }, []);
+  useEffect(() => { charger(); }, [ventesActives]);
 
   const donsFiltres     = dons.filter(d => d.titre?.toLowerCase().includes(recherche.toLowerCase()) || d.quartier?.toLowerCase().includes(recherche.toLowerCase()));
   const encheresFiltres = encheres.filter(e => e.titre?.toLowerCase().includes(recherche.toLowerCase()) || e.quartier?.toLowerCase().includes(recherche.toLowerCase()));
@@ -88,7 +90,7 @@ export default function AccueilScreen({ navigation }) {
           <Icone nom="recherche" size={14} color={theme.txt3} />
           <TextInput
             style={[s.srchInput, { color: theme.txt }]}
-            placeholder="Don, vente, quartier..."
+            placeholder={ventesActives ? 'Don, vente, quartier...' : 'Don, quartier...'}
             placeholderTextColor={theme.txt3}
             value={recherche}
             onChangeText={setRecherche}
@@ -108,7 +110,7 @@ export default function AccueilScreen({ navigation }) {
             <Text style={[s.heroTagTxt, { color: theme.or }]}>Ensemble on est plus forts</Text>
           </View>
           <Text style={[s.heroTitre, { color: theme.txt }]}>Donne ce qui dort chez toi.{'\n'}Prends ce dont tu as besoin.</Text>
-          <Text style={[s.heroSous, { color: theme.txt2 }]}>Dons gratuits et ventes entre voisins, partout au Sénégal</Text>
+          <Text style={[s.heroSous, { color: theme.txt2 }]}>{ventesActives ? 'Dons gratuits et ventes entre voisins, partout au Sénégal' : 'Dons gratuits entre voisins, partout au Sénégal'}</Text>
         </View>
       )}
 
@@ -160,7 +162,8 @@ export default function AccueilScreen({ navigation }) {
         }
       </ScrollView>
 
-      {/* ENCHERES */}
+      {/* ENCHERES (masquées tant qu'un admin ne les affiche pas) */}
+      {ventesActives && (<>
       <View style={[s.secHdr, { marginTop: 8 }]}>
         <Text style={[s.secTitre, { color: theme.txt }]}>Ventes en cours</Text>
         <TouchableOpacity onPress={() => navigation.navigate('Enchères')}>
@@ -195,6 +198,7 @@ export default function AccueilScreen({ navigation }) {
           ))
         }
       </ScrollView>
+      </>)}
 
       <View style={{ height: 20 }} />
     </ScrollView>

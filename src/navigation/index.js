@@ -27,6 +27,7 @@ import ParametresScreen      from '../screens/profil/ParametresScreen';
 import MessagesScreen        from '../screens/profil/MessagesScreen';
 import ConversationScreen    from '../screens/profil/ConversationScreen';
 import Icone from '../components/Icone';
+import { useParametres } from '../context/ParametresContext';
 
 const Tab  = createBottomTabNavigator();
 const Stack = createStackNavigator();
@@ -80,6 +81,7 @@ const PublierPlaceholder = () => null;
 
 const TabNavigation = ({ navigation }) => {
   const { theme } = useTheme();
+  const { ventesActives } = useParametres();
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
@@ -115,10 +117,10 @@ const TabNavigation = ({ navigation }) => {
       <Tab.Screen
         name="Publier"
         component={PublierPlaceholder}
-        listeners={{ tabPress: e => { e.preventDefault(); navigation.navigate('ModalPublier'); } }}
+        listeners={{ tabPress: e => { e.preventDefault(); navigation.navigate(ventesActives ? 'ModalPublier' : 'PublierDon'); } }}
         options={{ tabBarLabel: '' }}
       />
-      <Tab.Screen name="Enchères"  component={EncheresStack} options={{ tabBarLabel: 'Vider' }} />
+      {ventesActives && <Tab.Screen name="Enchères"  component={EncheresStack} options={{ tabBarLabel: 'Vider' }} />}
       <Tab.Screen
         name="Profil"
         component={ProfilStack}

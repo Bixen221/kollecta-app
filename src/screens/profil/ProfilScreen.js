@@ -6,9 +6,11 @@ import { useMessages } from '../../context/MessagesContext';
 import { useTheme } from '../../context/ThemeContext';
 import Logo from '../../components/Logo';
 import Icone from '../../components/Icone';
+import { useParametres } from '../../context/ParametresContext';
 
 export default function ProfilScreen({ navigation }) {
   const { user, deconnexion } = useAuth();
+  const { ventesActives } = useParametres();
   const { nonLues } = useNotifications();
   const { nonLus: messagesNonLus } = useMessages();
   const { theme, isDark, toggleTheme } = useTheme();
@@ -91,12 +93,14 @@ export default function ProfilScreen({ navigation }) {
         sous="Suivre mes demandes de dons"
         onPress={() => navigation.navigate('MesReservations')}
       />
-      <MenuItem
-        ico="vente"
-        titre="Mes ventes"
-        sous="Voir mes ventes en cours"
-        onPress={() => {}}
-      />
+      {ventesActives && (
+        <MenuItem
+          ico="vente"
+          titre="Mes ventes"
+          sous="Voir mes ventes en cours"
+          onPress={() => {}}
+        />
+      )}
       <MenuItem
         ico="cloche"
         titre="Notifications"
