@@ -5,13 +5,13 @@ import { useTheme } from '../../context/ThemeContext';
 import Icone from '../../components/Icone';
 
 const TYPES_NOTIF = {
-  reservation:          { ico: 'cadeau', couleur: '#C9A84C', bg: 'rgba(201,168,76,0.12)' },
+  reservation:          { ico: 'cadeau', couleur: '#14539A', bg: 'rgba(20,83,154,0.10)' },
   contact:              { ico: 'telephone', couleur: '#25D366', bg: 'rgba(37,211,102,0.12)' },
   confirmation_requise: { ico: 'valide', couleur: '#2D7A4F', bg: 'rgba(45,122,79,0.12)' },
   don_cloture:          { ico: 'fete', couleur: '#2D7A4F', bg: 'rgba(45,122,79,0.12)' },
   don_supprime:         { ico: 'annule', couleur: '#CC2222', bg: 'rgba(204,34,34,0.12)' },
-  enchere_offre:        { ico: 'vente', couleur: '#C9A84C', bg: 'rgba(201,168,76,0.12)' },
-  enchere_gagnant:      { ico: 'trophee', couleur: '#C9A84C', bg: 'rgba(201,168,76,0.12)' },
+  enchere_offre:        { ico: 'vente', couleur: '#14539A', bg: 'rgba(20,83,154,0.10)' },
+  enchere_gagnant:      { ico: 'trophee', couleur: '#14539A', bg: 'rgba(20,83,154,0.10)' },
   enchere_termine:      { ico: 'cloche', couleur: '#6B6B6B', bg: 'rgba(107,107,107,0.12)' },
 };
 

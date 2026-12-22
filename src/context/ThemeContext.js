@@ -3,46 +3,46 @@ import React, { createContext, useState, useContext } from 'react';
 const ThemeContext = createContext({});
 
 export const DARK = {
-  bg:       '#0E0A08',
-  card:     '#1E1612',
-  card2:    '#2A1E18',
-  hdr:      '#0E0A08',
-  txt:      '#F0E8D8',
-  txt2:     '#B0A090',
-  txt3:     '#7A6A5A',
-  bd:       'rgba(201,168,76,0.2)',
-  inp:      '#160E0A',
-  or:       '#C9A84C',
-  orl:      'rgba(201,168,76,0.14)',
+  bg:       '#0B0F14',
+  card:     '#151B23',
+  card2:    '#1C2430',
+  hdr:      '#0B0F14',
+  txt:      '#E8EDF3',
+  txt2:     '#A3AEBB',
+  txt3:     '#7A8696',
+  bd:       'rgba(255,255,255,0.12)',
+  inp:      '#11161D',
+  or:       '#5B9BE0',
+  orl:      'rgba(91,155,224,0.16)',
   bord:     '#E05A6A',
 bordl:    'rgba(224,90,106,0.2)',
   gr:       '#2D7A4F',
   grl:      'rgba(45,122,79,0.2)',
-  nav:      '#0E0A08',
-  action:   '#0C68F6',   // boutons d'action
-  actionH:  '#3629E6',   // bouton appuyé
+  nav:      '#0B0F14',
+  action:   '#14539A',   // boutons d'action
+  actionH:  '#1D6BC2',   // bouton appuyé
   isDark:   true,
 };
 
 export const LIGHT = {
   bg:       '#FFFFFF',
   card:     '#FFFFFF',
-  card2:    '#FAF6EF',
+  card2:    '#F4F6F9',
   hdr:      '#FFFFFF',
-  txt:      '#1A1410',
-  txt2:     '#6A5A48',
-  txt3:     '#9A8A78',
-  bd:       '#E0D4C0',
-  inp:      '#FAF6EF',
-  or:       '#A67C2A',
-  orl:      '#FFF3D0',
+  txt:      '#111827',
+  txt2:     '#4B5563',
+  txt3:     '#6B7280',
+  bd:       '#E5E7EB',
+  inp:      '#F4F6F9',
+  or:       '#14539A',
+  orl:      '#E8F0FA',
   bord:     '#8B1A2A',
   bordl:    '#FDE8EB',
   gr:       '#2D7A4F',
   grl:      '#E8F5EE',
   nav:      '#FFFFFF',
-  action:   '#0C68F6',   // boutons d'action
-  actionH:  '#3629E6',   // bouton appuyé
+  action:   '#14539A',   // boutons d'action
+  actionH:  '#0E3D73',   // bouton appuyé
   isDark:   false,
 };
 

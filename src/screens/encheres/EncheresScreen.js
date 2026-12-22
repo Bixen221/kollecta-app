@@ -70,7 +70,7 @@ export default function EncheresScreen({ navigation }) {
         </View>
         {e.statut === 'en_cours' && (
           <View style={{ position: 'absolute', bottom: 10, right: 10, backgroundColor: 'rgba(0,0,0,0.72)', paddingHorizontal: 9, paddingVertical: 3, borderRadius: 20 }}>
-            <Text style={{ fontSize: 10, fontWeight: '700', color: '#C9A84C' }}>{getTempsRestant(e.fin_le)}</Text>
+            <Text style={{ fontSize: 10, fontWeight: '700', color: '#14539A' }}>{getTempsRestant(e.fin_le)}</Text>
           </View>
         )}
       </View>
